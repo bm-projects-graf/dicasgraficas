@@ -1,72 +1,110 @@
 ---
 import Base from '../layouts/Base.astro';
+import { GA_MEASUREMENT_ID, CONSENT_MAX_AGE_DAYS } from '../config';
+
+const meses = Math.round(CONSENT_MAX_AGE_DAYS / 30);
+// O segundo cookie do Analytics tem o ID de medição no nome (sem o "G-").
+const gaCookie = GA_MEASUREMENT_ID ? `_ga_${GA_MEASUREMENT_ID.replace(/^G-/, '')}` : '_ga_…';
 ---
 
 <Base
   title="Política de cookies | dicasgraficas.com"
-  description="Política de cookies do dicasgraficas.com."
+  description="Que cookies usa o dicasgraficas.com, para quê, e como aceitar ou rejeitar as estatísticas de visitas."
 >
   <div class="static-page">
     <div class="container container-narrow">
       <h1>Política de cookies</h1>
 
-      <p style="color: var(--color-text-secondary);">Última atualização: Maio de 2026</p>
+      <p style="color: var(--color-text-secondary);">Última atualização: dezembro de 2026</p>
+
+      <h2>Em resumo</h2>
+      <ul>
+        <li><strong>Estatísticas de visitas (Google Analytics):</strong> só são ativadas se aceitares. Se rejeitares, ou se não responderes, o Analytics nem sequer é carregado.</li>
+        <li><strong>Código do Google AdSense:</strong> está em todas as páginas e guarda um cookie técnico da ferramenta de consentimento da Google.</li>
+        <li><strong>Preferências:</strong> a tua resposta ao aviso de cookies e as opções do leitor de áudio ficam guardadas no teu navegador. Não são cookies e não são enviadas para lado nenhum.</li>
+      </ul>
+      <p>
+        O site funciona exatamente da mesma forma com qualquer resposta, e também com todos os cookies bloqueados no navegador.
+      </p>
+
+      <h2>A tua escolha</h2>
+      <div class="consent-choice">
+        <p data-consent-status>
+          Para veres e mudares a tua escolha, precisas de ter o JavaScript ativo. Sem JavaScript, o Google Analytics nunca é carregado.
+        </p>
+        <div class="consent-actions">
+          <button type="button" data-consent-set="denied">Rejeitar estatísticas</button>
+          <button type="button" data-consent-set="granted">Aceitar estatísticas</button>
+        </div>
+      </div>
+      <p>
+        Podes mudar de ideias quando quiseres, aqui ou em <strong>Preferências de cookies</strong>, no rodapé de qualquer página.
+        Voltamos a perguntar ao fim de {meses} meses.
+      </p>
 
       <h2>O que são cookies</h2>
       <p>
-        Cookies são pequenos ficheiros de texto que os sites guardam no teu dispositivo (computador, telemóvel) quando os visitas. Permitem que o site se "lembre" de algumas informações entre visitas, preferências, login, dados de navegação, etc.
+        Cookies são pequenos ficheiros de texto que um site guarda no teu dispositivo (computador, telemóvel) para se lembrar de alguma coisa entre páginas ou entre visitas.
       </p>
 
-      <h2>Que cookies usamos</h2>
-
-      <h3>Cookies estritamente necessários</h3>
+      <h2>Cookies de estatísticas (Google Analytics)</h2>
       <p>
-        Não usamos cookies estritamente necessários para o funcionamento básico do site, é possível navegar com todos os cookies bloqueados.
-      </p>
-
-      <h3>Cookies analíticos (Google Analytics)</h3>
-      <p>
-        Quando ativos, usamos Google Analytics para entender de forma agregada como o site é usado. Estes cookies recolhem dados como:
+        Usamos o Google Analytics 4 para saber quantas pessoas visitam o site e que artigos e ferramentas são mais úteis. <strong>Só é ativado depois de aceitares</strong> no aviso de cookies. Se aceitares, o Analytics guarda dois cookies:
       </p>
       <ul>
-        <li>Páginas visitadas e tempo em cada página</li>
-        <li>Origem do tráfego (motor de busca, link direto, redes sociais)</li>
-        <li>Tipo de dispositivo, navegador e país (anónimo)</li>
+        <li><code>_ga</code>, que distingue um visitante de outro. Duração: até 2 anos.</li>
+        <li><code>{gaCookie}</code>, que mantém o estado da sessão. Duração: até 2 anos.</li>
       </ul>
       <p>
-        Os dados são agregados e anonimizados, não conseguimos identificar visitantes individuais.
+        Muitos navegadores encurtam estes prazos (o Chrome, por exemplo, não deixa nenhum cookie durar mais de 400 dias).
+      </p>
+      <p>Com estes cookies, o Analytics regista:</p>
+      <ul>
+        <li>as páginas visitadas e o tempo passado em cada uma;</li>
+        <li>a origem da visita (motor de busca, ligação direta, redes sociais);</li>
+        <li>o tipo de dispositivo, o navegador e a localização aproximada (país e cidade).</li>
+      </ul>
+      <p>
+        Se rejeitares depois de teres aceitado, o Analytics é desligado nessa mesma página e apagamos os cookies dele que este site guardou no teu navegador.
       </p>
 
-      <h3>Cookies de publicidade (Google AdSense)</h3>
+      <h2>Código do Google AdSense</h2>
       <p>
-        Quando o AdSense estiver ativo, o Google usa cookies para mostrar anúncios relevantes. Podes desativar publicidade personalizada em <a href="https://www.google.com/settings/ads" target="_blank" rel="noopener">https://www.google.com/settings/ads</a>.
-      </p>
-
-      <h2>Como gerir cookies</h2>
-      <p>
-        Podes controlar cookies de várias formas:
+        O site inclui o código do Google AdSense, o serviço de publicidade da Google. Serve para a Google avaliar o site e, quando houver anúncios, para os mostrar. Este código é carregado em todas as páginas e guarda um cookie:
       </p>
       <ul>
-        <li><strong>No navegador:</strong> todos os navegadores modernos permitem bloquear ou eliminar cookies. Procura "definições de privacidade" no menu do teu navegador.</li>
-        <li><strong>Ferramentas externas:</strong> extensões como Privacy Badger, uBlock Origin ou Ghostery permitem controlo granular sobre cookies e tracking.</li>
+        <li><code>FCCDCF</code>, da ferramenta de consentimento da própria Google, onde ficam registadas as escolhas de privacidade feitas nessa ferramenta. Duração: cerca de 13 meses.</li>
       </ul>
-
-      <h2>Bloquear cookies</h2>
       <p>
-        Se bloqueares todos os cookies, o site continua a funcionar normalmente. Podes não ver publicidade personalizada, e nós não conseguimos medir a tua visita nas estatísticas, o que está perfeitamente bem.
+        Este código pode guardar também uma definição técnica da mesma ferramenta no armazenamento local do navegador, com o nome <code>google_auto_fc_cmp_setting</code>.
+      </p>
+      <p>
+        Quando o site mostra anúncios, fornecedores terceiros, incluindo a Google, usam cookies para apresentar anúncios com base nas tuas visitas anteriores a este e a outros sites. Enquanto não existir aqui um pedido de consentimento próprio para publicidade, o site indica à Google que não há consentimento para cookies de publicidade nem para anúncios personalizados.
+      </p>
+      <p>
+        Podes desativar a publicidade personalizada da Google em <a href="https://www.google.com/settings/ads" target="_blank" rel="noopener">google.com/settings/ads</a>, e saber como a Google usa os dados dos sites parceiros em <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">policies.google.com/technologies/partner-sites</a>.
       </p>
 
-      <h2>Conservação</h2>
+      <h2>O que fica guardado no teu navegador sem ser cookie</h2>
       <p>
-        Os cookies analíticos do Google Analytics são conservados por 14-26 meses. Cookies de publicidade do Google AdSense seguem a política do Google (tipicamente 13 meses).
+        Usamos o armazenamento local do navegador para três preferências. Ficam só no teu dispositivo:
+      </p>
+      <ul>
+        <li><code>dg-consent</code>: a tua resposta ao aviso de cookies e a data em que a deste.</li>
+        <li><code>tts-voice</code> e <code>tts-rate</code>: a voz e a velocidade que escolheste no leitor de áudio dos artigos. Só são guardadas se mexeres nessas opções.</li>
+      </ul>
+
+      <h2>Bloquear ou apagar cookies no navegador</h2>
+      <p>
+        Todos os navegadores permitem bloquear ou apagar cookies, nas definições de privacidade. Se bloqueares tudo, o site continua a funcionar normalmente. Só não conseguimos contar a tua visita, o que está perfeitamente bem.
       </p>
 
       <h2>Mais informação</h2>
       <p>
-        Para mais detalhes sobre cookies do Google: <a href="https://policies.google.com/technologies/cookies" target="_blank" rel="noopener">policies.google.com/technologies/cookies</a>.
+        Sobre os cookies da Google: <a href="https://policies.google.com/technologies/cookies" target="_blank" rel="noopener">policies.google.com/technologies/cookies</a>.
       </p>
       <p>
-        Para questões sobre privacidade, ver a nossa <a href="/politica-de-privacidade/">política de privacidade</a>.
+        Sobre os outros dados tratados neste site e os teus direitos: <a href="/politica-de-privacidade/">política de privacidade</a>.
       </p>
     </div>
   </div>

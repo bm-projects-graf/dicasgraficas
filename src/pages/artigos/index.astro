@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import ArticleCard from '../../components/ArticleCard.astro';
+import AdSlot from '../../components/AdSlot.astro';
 import { getCollection } from 'astro:content';
 import { getCategory } from '../../data/categories';
 import { byInteresse } from '../../data/article-order';
@@ -47,6 +48,8 @@ const usedCategories = [...new Set(allArticles.map(a => a.data.category))]
           />
         ))}
       </div>
+
+      <AdSlot slot="listagem" />
     </div>
   </div>
 </Base>

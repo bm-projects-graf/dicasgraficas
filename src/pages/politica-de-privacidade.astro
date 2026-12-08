@@ -1,74 +1,133 @@
 ---
 import Base from '../layouts/Base.astro';
+import { CONSENT_MAX_AGE_DAYS } from '../config';
+
+const meses = Math.round(CONSENT_MAX_AGE_DAYS / 30);
 ---
 
 <Base
   title="Política de privacidade | dicasgraficas.com"
-  description="Política de privacidade do dicasgraficas.com em conformidade com o RGPD."
+  description="Que dados são tratados quando visitas o dicasgraficas.com, por quem, para quê, e como exerces os teus direitos ao abrigo do RGPD."
 >
   <div class="static-page">
     <div class="container container-narrow">
       <h1>Política de privacidade</h1>
 
-      <p style="color: var(--color-text-secondary);">Última atualização: Maio de 2026</p>
+      <p style="color: var(--color-text-secondary);">Última atualização: dezembro de 2026</p>
 
-      <h2>1. Quem somos</h2>
+      <h2>1. Quem é o responsável</h2>
       <p>
-        O dicasgraficas.com é um projeto editorial independente acessível através do domínio dicasgraficas.com. Esta política de privacidade descreve como recolhemos, usamos e protegemos os dados dos visitantes em conformidade com o Regulamento Geral de Proteção de Dados (RGPD - Regulamento UE 2016/679) e a legislação portuguesa aplicável.
+        O dicasgraficas.com é um projeto editorial da <strong>Onda Grafe</strong>, empresa portuguesa de artes gráficas (<a href="https://www.ondagrafe.pt" target="_blank" rel="noopener">ondagrafe.pt</a>), que é a responsável pelo tratamento dos dados descritos nesta página.
+      </p>
+      <p>
+        Para qualquer questão sobre privacidade, ou para exerceres os teus direitos, escreve para <a href="mailto:bruno.moluras@ondagrafe.pt">bruno.moluras@ondagrafe.pt</a>.
+      </p>
+      <p>
+        Esta política segue o Regulamento Geral sobre a Proteção de Dados (RGPD, Regulamento (UE) 2016/679) e a legislação portuguesa aplicável.
       </p>
 
-      <h2>2. Que dados recolhemos</h2>
-      <p>
-        Recolhemos o mínimo necessário ao funcionamento do site:
-      </p>
+      <h2>2. Em resumo</h2>
       <ul>
-        <li><strong>Dados de navegação anónimos:</strong> através do Google Analytics (se ativo), recolhemos dados agregados como páginas visitadas, tempo na página, dispositivo, navegador e país de origem. Estes dados são anonimizados e não permitem identificação individual.</li>
-        <li><strong>Cookies:</strong> ver secção dedicada na <a href="/cookies/">política de cookies</a>.</li>
+        <li>O site não tem registo de utilizadores, formulários nem comentários. Não te pedimos nome nem email para leres ou usares as ferramentas.</li>
+        <li>As estatísticas de visitas só são recolhidas se aceitares no aviso de cookies.</li>
+        <li>Os ficheiros que carregas nas ferramentas ficam no teu dispositivo.</li>
+        <li>Não vendemos dados, não fazemos marketing direto e não criamos perfis de visitantes.</li>
       </ul>
 
-      <h2>3. Para que usamos os dados</h2>
-      <ul>
-        <li>Compreender como o site é usado e melhorar o conteúdo</li>
-        <li>Detetar e prevenir abusos (spam, ataques)</li>
-        <li>Cumprir obrigações legais</li>
-      </ul>
+      <h2>3. Que dados são tratados, e para quê</h2>
+
+      <h3>Registos técnicos do alojamento</h3>
       <p>
-        <strong>Não vendemos dados a terceiros.</strong> Não usamos os teus dados para marketing direto. Não criamos perfis individuais de utilizadores.
+        O site está alojado na Netlify, uma empresa norte-americana. Como acontece com qualquer servidor web, quando pedes uma página a Netlify recebe o teu endereço IP e os dados técnicos do pedido (data e hora, página pedida, navegador). Servem para te entregar as páginas e para proteger o serviço contra abusos e ataques. A Netlify trata estes dados para prestar o serviço de alojamento. Fundamento: o nosso interesse legítimo em manter o site a funcionar e seguro.
+      </p>
+
+      <h3>Estatísticas de visitas (Google Analytics)</h3>
+      <p>
+        <strong>Só com o teu consentimento.</strong> Se aceitares no aviso de cookies, usamos o Google Analytics 4 para saber quantas pessoas visitam o site e que artigos e ferramentas são mais úteis. Regista as páginas visitadas, o tempo em cada uma, a origem da visita, o tipo de dispositivo, o navegador e a localização aproximada (país e cidade). Segundo a Google, o Analytics 4 não regista nem guarda os endereços IP dos visitantes da União Europeia.
+      </p>
+      <p>
+        Se não aceitares, o Analytics não é carregado e nada disto é recolhido. Podes retirar o consentimento em qualquer momento, em <strong>Preferências de cookies</strong>, no rodapé. Os cookies usados estão descritos na <a href="/cookies/">política de cookies</a>.
+      </p>
+
+      <h3>Tipos de letra (Google Fonts)</h3>
+      <p>
+        As letras do site são carregadas dos servidores do Google Fonts. Para isso, o teu navegador faz um pedido à Google, que recebe o teu endereço IP. Segundo a Google, este serviço não usa cookies.
+      </p>
+
+      <h3>Código do Google AdSense</h3>
+      <p>
+        O site inclui o código do Google AdSense, o serviço de publicidade da Google, que é carregado em todas as páginas. Ao carregá-lo, o teu navegador faz um pedido à Google, que recebe o teu endereço IP, e é guardado um cookie da ferramenta de consentimento da Google (ver a <a href="/cookies/">política de cookies</a>). A publicidade está descrita no ponto 4.
+      </p>
+
+      <h3>Ferramentas</h3>
+      <p>
+        As ferramentas correm no teu navegador. Os ficheiros que lá carregas, como imagens ou PDF, são analisados no teu dispositivo e não são enviados para nós nem para terceiros.
+      </p>
+      <p>
+        O inspetor de PDF carrega duas bibliotecas de código a partir do jsDelivr, um serviço de distribuição de ficheiros. Nesse pedido, o jsDelivr recebe o teu endereço IP. O teu PDF não é enviado.
+      </p>
+
+      <h3>Ouvir os artigos</h3>
+      <p>
+        O botão para ouvir um artigo usa as vozes do teu navegador ou do teu sistema. Algumas dessas vozes são produzidas online pelo fornecedor do navegador. Nesse caso, o texto do artigo, que é público, é enviado a esse fornecedor para ser convertido em som.
+      </p>
+
+      <h3>Mensagens que nos envias</h3>
+      <p>
+        Se nos escreveres por email, usamos o teu endereço e o conteúdo da mensagem apenas para te responder e tratar o assunto.
       </p>
 
       <h2>4. Publicidade (Google AdSense)</h2>
       <p>
-        Quando aprovado, o site exibe publicidade através do Google AdSense. O Google pode usar cookies e identificadores publicitários para mostrar anúncios relevantes baseados nas tuas visitas anteriores a este e outros sites.
+        O site foi pensado para se sustentar com publicidade do Google AdSense. Quando o site mostra anúncios, fornecedores terceiros, incluindo a Google, usam cookies para apresentar anúncios com base nas tuas visitas anteriores a este e a outros sites. O uso de cookies de publicidade permite à Google e aos seus parceiros apresentar-te anúncios com base nas tuas visitas a este e a outros sites na Internet.
       </p>
       <p>
-        Podes desativar a publicidade personalizada do Google em <a href="https://www.google.com/settings/ads" target="_blank" rel="noopener">https://www.google.com/settings/ads</a>.
+        Enquanto não existir aqui um pedido de consentimento próprio para publicidade, o site indica à Google que não há consentimento para cookies de publicidade nem para anúncios personalizados.
+      </p>
+      <p>
+        Podes desativar a publicidade personalizada da Google em <a href="https://www.google.com/settings/ads" target="_blank" rel="noopener">google.com/settings/ads</a>, e a de outros fornecedores em <a href="https://www.aboutads.info" target="_blank" rel="noopener">aboutads.info</a>. Para saberes como a Google usa os dados dos sites parceiros, vê <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">policies.google.com/technologies/partner-sites</a>.
       </p>
 
-      <h2>5. Os teus direitos (RGPD)</h2>
-      <p>Tens direito a:</p>
+      <h2>5. Quem recebe os dados</h2>
       <ul>
-        <li><strong>Aceder</strong> aos dados que temos sobre ti</li>
-        <li><strong>Retificar</strong> dados incorretos</li>
-        <li><strong>Apagar</strong> os teus dados ("direito ao esquecimento")</li>
-        <li><strong>Limitar</strong> o tratamento dos teus dados</li>
-        <li><strong>Portabilidade</strong> dos teus dados</li>
-        <li><strong>Opor-te</strong> ao tratamento</li>
-        <li><strong>Apresentar queixa</strong> à CNPD (Comissão Nacional de Proteção de Dados)</li>
+        <li><strong>Netlify</strong>, que aloja o site.</li>
+        <li><strong>Google</strong>, pelos serviços Google Fonts e Google AdSense e, se aceitares, Google Analytics.</li>
+        <li><strong>jsDelivr</strong>, só na página do inspetor de PDF.</li>
+      </ul>
+      <p>
+        Estas empresas podem tratar dados fora da União Europeia, incluindo nos Estados Unidos, ao abrigo dos mecanismos previstos no RGPD para estas transferências.
+      </p>
+
+      <h2>6. Durante quanto tempo</h2>
+      <ul>
+        <li><strong>Estatísticas:</strong> o Google Analytics conserva os dados ao nível do visitante durante 14 meses, no máximo. Os cookies estão descritos na <a href="/cookies/">política de cookies</a>.</li>
+        <li><strong>A tua resposta ao aviso de cookies:</strong> {meses} meses, no teu navegador. Depois voltamos a perguntar.</li>
+        <li><strong>Mensagens de email:</strong> o tempo necessário para tratar o assunto.</li>
       </ul>
 
-      <h2>6. Conservação dos dados</h2>
+      <h2>7. Os teus direitos</h2>
+      <p>Tens direito a:</p>
+      <ul>
+        <li><strong>aceder</strong> aos dados que existam sobre ti;</li>
+        <li><strong>retificar</strong> dados incorretos;</li>
+        <li><strong>apagar</strong> os teus dados;</li>
+        <li><strong>limitar</strong> o tratamento ou <strong>opor-te</strong> a ele;</li>
+        <li>a <strong>portabilidade</strong> dos teus dados;</li>
+        <li><strong>retirar o consentimento</strong> que tenhas dado, sem que isso afete o que foi feito até aí;</li>
+        <li><strong>apresentar queixa</strong> à Comissão Nacional de Proteção de Dados (<a href="https://www.cnpd.pt" target="_blank" rel="noopener">cnpd.pt</a>).</li>
+      </ul>
       <p>
-        Os dados de navegação são conservados pelo Google Analytics conforme a configuração standard (14-26 meses).
+        Para exerceres qualquer um deles, escreve para o email indicado no ponto 1.
       </p>
 
-      <h2>7. Segurança</h2>
+      <h2>8. Segurança</h2>
       <p>
-        O site usa HTTPS (encriptação) em todas as páginas. Aplicamos medidas técnicas razoáveis para proteger os dados, mas nenhum sistema online é 100% seguro.
+        O site usa HTTPS (ligação encriptada) em todas as páginas. Aplicamos medidas técnicas razoáveis para proteger os dados, mas nenhum sistema online é totalmente seguro.
       </p>
 
-      <h2>8. Alterações a esta política</h2>
+      <h2>9. Alterações a esta política</h2>
       <p>
-        Esta política pode ser atualizada. As alterações ficam visíveis nesta página com a data de atualização indicada no topo.
+        Esta política pode ser atualizada. As alterações ficam visíveis nesta página, com a data indicada no topo.
       </p>
     </div>
   </div>

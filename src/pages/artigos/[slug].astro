@@ -3,6 +3,7 @@ import Base from '../../layouts/Base.astro';
 import ArticleCard from '../../components/ArticleCard.astro';
 import ArticleAudio from '../../components/ArticleAudio.astro';
 import AuthorBox from '../../components/AuthorBox.astro';
+import AdSlot from '../../components/AdSlot.astro';
 import { getCollection, render } from 'astro:content';
 import { getCategory } from '../../data/categories';
 import { byInteresse } from '../../data/article-order';
@@ -107,7 +108,10 @@ const schema = [
     <div class="article-body">
       <div class="container container-narrow">
         <Content />
+        {/* Anúncios: só existem com ID em src/config.ts. O do meio vai para antes do subtítulo central. */}
+        <AdSlot slot="artigoMeio" middle />
         <AuthorBox />
+        <AdSlot slot="artigoFim" />
       </div>
     </div>
   </article>

@@ -1,0 +1,54 @@
+---
+// Bloco de anúncio manual do Google AdSense.
+//
+// Só existe na página quando a posição tem um ID em ADSENSE_SLOTS
+// (src/config.ts). Sem ID, este componente não escreve nada: nem espaço
+// em branco, nem código.
+//
+// O rótulo "Publicidade" é um dos dois que a política do AdSense permite
+// ("Publicidade" ou "Links Patrocinados"). O rótulo e as margens só aparecem
+// depois de a Google preencher o bloco, para não ficar um título solto
+// quando não há anúncio ou quando o visitante usa um bloqueador.
+import { ADSENSE_CLIENT, ADSENSE_SLOTS, type AdSlotName } from '../config';
+
+interface Props {
+  /** Posição, tal como está em ADSENSE_SLOTS. */
+  slot: AdSlotName;
+  /**
+   * Leva o bloco para antes do subtítulo (h2) do meio do texto onde está.
+   * Só acontece em textos com 4 ou mais subtítulos; nos outros, o bloco é retirado.
+   */
+  middle?: boolean;
+}
+
+const { slot, middle = false } = Astro.props;
+const slotId = ADSENSE_CLIENT ? ADSENSE_SLOTS[slot] : '';
+---
+
+{slotId && (
+  <div class="ad-slot" data-ad-pos={slot} hidden={middle}>
+    <span class="ad-label">Publicidade</span>
+    <ins
+      class="adsbygoogle"
+      style="display:block"
+      data-ad-client={ADSENSE_CLIENT}
+      data-ad-slot={slotId}
+      data-ad-format="auto"
+      data-full-width-responsive="true"
+    ></ins>
+    {middle ? (
+      <script is:inline>
+        (function () {
+          var ad = document.currentScript.parentNode, texto = ad.parentNode;
+          var hs = texto.querySelectorAll(':scope > h2');
+          if (hs.length < 4) { texto.removeChild(ad); return; }
+          texto.insertBefore(ad, hs[Math.floor(hs.length / 2)]);
+          ad.hidden = false;
+          (window.adsbygoogle = window.adsbygoogle || []).push({});
+        })();
+      </script>
+    ) : (
+      <script is:inline>(window.adsbygoogle = window.adsbygoogle || []).push({});</script>
+    )}
+  </div>
+)}

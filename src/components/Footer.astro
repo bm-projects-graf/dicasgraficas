@@ -1,4 +1,6 @@
 ---
+import { GA_MEASUREMENT_ID } from '../config';
+
 const currentYear = new Date().getFullYear();
 ---
 
@@ -30,6 +32,9 @@ const currentYear = new Date().getFullYear();
         <li><a href="/politica-de-privacidade/">Política de privacidade</a></li>
         <li><a href="/termos/">Termos de utilização</a></li>
         <li><a href="/cookies/">Política de cookies</a></li>
+        {GA_MEASUREMENT_ID && (
+          <li><button type="button" class="footer-link" data-consent-open>Preferências de cookies</button></li>
+        )}
         <li><a href="/rss.xml">RSS</a></li>
       </ul>
     </div>

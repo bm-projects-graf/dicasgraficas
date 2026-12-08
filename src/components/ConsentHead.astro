@@ -1,0 +1,115 @@
+---
+// Consentimento de cookies, parte do <head>.
+//
+// Tem de ficar ANTES de qualquer etiqueta da Google (AdSense, Analytics).
+// O que faz:
+//  1. Diz à Google que, por omissão, nada está autorizado (Consent Mode v2).
+//  2. Só carrega o Google Analytics se o visitante tiver aceitado.
+//  3. Sem aceitação, apaga os cookies do Analytics que existam de visitas antigas.
+//  4. Expõe window.dgConsent, usado pelo aviso (ConsentBanner.astro),
+//     pelo rodapé e pela página /cookies/.
+//
+// A escolha fica guardada no navegador do visitante (localStorage, chave
+// "dg-consent"), não num cookie: não é enviada para servidor nenhum.
+import { GA_MEASUREMENT_ID, CONSENT_VERSION, CONSENT_MAX_AGE_DAYS } from '../config';
+---
+
+<script is:inline define:vars={{ gaId: GA_MEASUREMENT_ID, version: CONSENT_VERSION, maxAgeDays: CONSENT_MAX_AGE_DAYS }}>
+  var w = window, d = document, KEY = 'dg-consent';
+  var gaLoaded = false;
+  var memory = null; // escolha desta página, quando o navegador não deixa guardar
+
+  w.dataLayer = w.dataLayer || [];
+  w.gtag = w.gtag || function () { w.dataLayer.push(arguments); };
+
+  // Por omissão, nada é permitido: nem publicidade, nem estatísticas.
+  w.gtag('consent', 'default', {
+    ad_storage: 'denied',
+    ad_user_data: 'denied',
+    ad_personalization: 'denied',
+    analytics_storage: 'denied'
+  });
+
+  function read() {
+    if (memory) return memory;
+    try {
+      var c = JSON.parse(w.localStorage.getItem(KEY) || 'null');
+      if (!c || c.v !== version || typeof c.analytics !== 'boolean' || typeof c.ts !== 'number') return null;
+      var age = Date.now() - c.ts;
+      if (age < -864e5 || age > maxAgeDays * 864e5) return null; // caducou (ou data impossível)
+      return c;
+    } catch (e) { return null; }
+  }
+
+  function store(c) {
+    memory = c;
+    try { w.localStorage.setItem(KEY, JSON.stringify(c)); memory = null; } catch (e) {}
+  }
+
+  function state() {
+    var c = read();
+    return c ? (c.analytics ? 'granted' : 'denied') : null;
+  }
+
+  function loadGA() {
+    if (!gaId) return;
+    w['ga-disable-' + gaId] = false;
+    if (gaLoaded) return;
+    gaLoaded = true;
+    var s = d.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=' + gaId;
+    d.head.appendChild(s);
+    w.gtag('js', new Date());
+    w.gtag('config', gaId);
+  }
+
+  // Desliga o Analytics nesta página e apaga os cookies dele (_ga, _ga_XXXX, _gid, _gat).
+  function clearGA() {
+    if (gaId) w['ga-disable-' + gaId] = true;
+    try {
+      var names = [];
+      d.cookie.split(';').forEach(function (p) {
+        var n = p.split('=')[0].replace(/^\s+|\s+$/g, '');
+        if (/^(_ga|_gid$)/.test(n)) names.push(n);
+      });
+      if (!names.length) return;
+      var host = w.location.hostname, parts = host.split('.'), domains = ['', host];
+      for (var i = 0; i < parts.length - 1; i++) domains.push('.' + parts.slice(i).join('.'));
+      names.forEach(function (n) {
+        domains.forEach(function (dom) {
+          d.cookie = n + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/' + (dom ? '; domain=' + dom : '');
+        });
+      });
+    } catch (e) {}
+  }
+
+  function apply(notify) {
+    var s = state();
+    if (s) w.gtag('consent', 'update', { analytics_storage: s });
+    if (s === 'granted') loadGA(); else clearGA();
+    if (notify) {
+      try { d.dispatchEvent(new CustomEvent('dg-consent', { detail: { state: s } })); } catch (e) {}
+    }
+  }
+
+  w.dgConsent = {
+    /** 'granted', 'denied' ou null (ainda não escolheu, ou a escolha caducou). */
+    get: state,
+    /** Momento da escolha (milissegundos), ou null. */
+    when: function () { var c = read(); return c ? c.ts : null; },
+    /** Guarda a escolha e aplica-a de imediato. */
+    set: function (granted) {
+      store({ v: version, analytics: !!granted, ts: Date.now() });
+      apply(true);
+    }
+  };
+
+  apply(false);
+
+  // A escolha mudou noutro separador, ou a página voltou do histórico: acerta esta.
+  w.addEventListener('storage', function (e) {
+    if (e.key === KEY || e.key === null) { memory = null; apply(true); }
+  });
+  w.addEventListener('pageshow', function (e) { if (e.persisted) apply(true); });
+</script>

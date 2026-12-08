@@ -1,0 +1,102 @@
+---
+// Consentimento de cookies, parte visível: o aviso no fundo do ecrã.
+//
+// Só pergunta pelas estatísticas (Google Analytics), que é o único
+// tratamento do site que precisa de consentimento. As duas respostas têm
+// o mesmo destaque e o site funciona da mesma forma com qualquer uma.
+//
+// Ganchos que funcionam em qualquer página:
+//   data-consent-open     botão que volta a abrir este aviso (rodapé)
+//   data-consent-set      botão que escolhe logo: "granted" ou "denied"
+//   data-consent-status   elemento onde se escreve a escolha atual
+//
+// data-nosnippet: o texto do aviso está no HTML de todas as páginas e não deve
+// aparecer como excerto nos resultados do Google.
+---
+
+<div id="dg-consent" class="consent" role="region" aria-label="Aviso de cookies" data-nosnippet hidden>
+  <div class="consent-box">
+    <div class="consent-text">
+      <p>
+        <strong>Podemos contar a tua visita?</strong>
+        Usamos cookies do Google Analytics para saber que artigos e ferramentas são mais úteis. Só os ativamos se
+        aceitares, e o site funciona da mesma forma se rejeitares.
+        <a href="/cookies/">Saber mais</a>
+      </p>
+      <p class="consent-now" data-consent-status="escolha" hidden></p>
+    </div>
+    <div class="consent-actions">
+      <button type="button" data-consent-set="denied">Rejeitar</button>
+      <button type="button" data-consent-set="granted">Aceitar</button>
+    </div>
+  </div>
+</div>
+
+<script is:inline>
+  (function () {
+    var api = window.dgConsent, box = document.getElementById('dg-consent');
+    if (!api || !box) return;
+    var opener = null;
+
+    function texto(s) {
+      var t = api.when(), data = '';
+      if (t) { try { data = ' em ' + new Date(t).toLocaleDateString('pt-PT'); } catch (e) {} }
+      if (s === 'granted') return 'A tua escolha atual: aceitaste as estatísticas' + data + '.';
+      if (s === 'denied') return 'A tua escolha atual: rejeitaste as estatísticas' + data + '.';
+      return 'Ainda não escolheste. Até aceitares, o Google Analytics fica desligado.';
+    }
+
+    // Escreve a escolha atual onde for pedido (aviso, página de cookies).
+    function pintar() {
+      var s = api.get(), els = document.querySelectorAll('[data-consent-status]');
+      for (var i = 0; i < els.length; i++) {
+        var soEscolha = els[i].getAttribute('data-consent-status') === 'escolha';
+        els[i].textContent = texto(s);
+        els[i].hidden = soEscolha && !s;
+      }
+    }
+
+    // Guarda a altura do aviso, para o rodapé não ficar tapado por ele.
+    function reservar() {
+      document.documentElement.style.setProperty('--consent-h', box.hidden ? '0px' : box.offsetHeight + 'px');
+    }
+
+    function mostrar(focar) {
+      box.hidden = false;
+      pintar();
+      reservar();
+      if (focar) { var b = box.querySelector('button'); if (b) b.focus(); }
+    }
+
+    function esconder() {
+      box.hidden = true;
+      reservar();
+      if (opener && document.contains(opener)) opener.focus();
+      opener = null;
+    }
+
+    document.addEventListener('click', function (e) {
+      var t = e.target && e.target.closest ? e.target.closest('[data-consent-set],[data-consent-open]') : null;
+      if (!t) return;
+      if (t.hasAttribute('data-consent-open')) { opener = t; mostrar(true); return; }
+      api.set(t.getAttribute('data-consent-set') === 'granted');
+    });
+
+    // Escolha feita (aqui, noutro separador, ou ao voltar do histórico).
+    document.addEventListener('dg-consent', function () {
+      pintar();
+      if (api.get()) esconder(); else mostrar(false);
+    });
+
+    // Esc fecha o aviso, mas só quando já existe uma escolha (aberto pelo rodapé).
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !box.hidden && api.get()) esconder();
+    });
+
+    window.addEventListener('resize', function () { if (!box.hidden) reservar(); });
+
+    if (!api.get()) mostrar(false);
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', pintar);
+    else pintar();
+  })();
+</script>

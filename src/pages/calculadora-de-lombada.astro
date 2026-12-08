@@ -1,10 +1,11 @@
 ---
 import Base from '../layouts/Base.astro';
+import AdSlot from '../components/AdSlot.astro';
 ---
 
 <Base
   title="Calculadora de lombada | dicasgraficas.com"
-  description="Calcula a espessura da lombada de um livro ou catálogo, colado, cosido ou a cavalo, com a capa e a calibração com um livro já impresso. Para desenhares a capa sem erros."
+  description="Calcula a largura da lombada de um livro ou catálogo, colado, cosido ou a cavalo, com a capa. Valores de papel tirados de fichas técnicas e conferidos com tabelas de gráficas."
 >
   <div class="static-page">
     <div class="container">
@@ -12,9 +13,9 @@ import Base from '../layouts/Base.astro';
         <div class="eyebrow">Ferramenta interativa</div>
         <h1>Calculadora de lombada</h1>
         <p>
-          Descobre a <strong>espessura exata da lombada</strong> para desenhares a capa. Indica o papel, a
-          encadernação (colada, cosida ou a cavalo) e a capa, e, se já tiveres um livro impresso, calibra com a
-          medida real.
+          Descobre a <strong>largura da lombada</strong> para desenhares a capa sem surpresas. Indica o papel do
+          miolo, a encadernação (colada, cosida ou a cavalo) e a capa. Se tiveres a ficha técnica do papel ou um
+          maço de folhas à mão, a conta fica muito mais rigorosa.
         </p>
       </div>
 
@@ -22,75 +23,105 @@ import Base from '../layouts/Base.astro';
         style="width: 100%; border: 1px solid var(--color-border); border-radius: 12px; min-height: 560px; background: #FAF6EF;"></iframe>
 
       <div class="tool-content" style="--cat: #7C3AED">
-        <h2>Como a lombada se calcula</h2>
+        <h2>Como se calcula a lombada</h2>
         <p>
-          Tudo parte da <strong>espessura de uma folha</strong>. Na ficha de encomenda, o papel vem em gramagem (g/m²),
-          que é peso e não espessura. A ponte entre as duas é o <strong>volume</strong> do papel (a "mão"), ou então a
-          espessura medida diretamente, em micrómetros (µm), que é o dado mais exato que a tua gráfica te pode dar.
+          Tudo parte da <strong>espessura de uma folha</strong>. O papel compra-se pela gramagem (g/m²), que é peso e
+          não espessura. A ponte entre as duas é o <strong>volume</strong> do papel (a "mão"), em cm³/g.
         </p>
         <div class="formula">
-          espessura de 1 folha (mm) = gramagem × volume ÷ 1000<br />
-          miolo (mm) = (nº de páginas ÷ 2) × espessura de 1 folha
+          espessura de 1 folha (µm) = gramagem × volume<br />
+          miolo (mm) = (nº de páginas ÷ 2) × espessura de 1 folha (mm)
         </div>
         <p>
-          Dividimos as páginas por dois porque <strong>uma folha tem duas páginas</strong>. Um livro de 200 páginas tem
-          100 folhas.
+          Divide-se por dois porque <strong>uma folha tem duas páginas</strong>. Um livro de 200 páginas tem 100 folhas.
         </p>
 
-        <h2>A encadernação muda a lombada</h2>
-        <h3>Colada ou serrotada (PUR ou hotmelt)</h3>
+        <h2>Porque é que a gramagem não chega</h2>
         <p>
-          As dobras dos cadernos são fresadas, por isso a lombada fica perto da soma das folhas, mais a camada de cola.
+          Dois papéis com a mesma gramagem podem ter espessuras muito diferentes. Estes são valores de fichas técnicas
+          de fabricantes, todos para papel de <strong>90 g</strong>:
+        </p>
+        <ul>
+          <li><strong>Couché brilho:</strong> 67 µm</li>
+          <li><strong>Couché silk:</strong> 74 µm</li>
+          <li><strong>Offset (não revestido):</strong> 113 a 116 µm</li>
+          <li><strong>Papel de volume 1,5:</strong> 135 µm</li>
+          <li><strong>Papel de volume 1,8:</strong> 162 µm</li>
+        </ul>
+        <p>
+          Um miolo de 200 páginas a 90 g pode, por isso, medir <strong>6,7 mm ou 16,2 mm</strong>. É a razão pela qual
+          uma lombada calculada "a olho" pela gramagem sai tantas vezes errada.
+        </p>
+
+        <h2>Três formas de saber a espessura, da mais à menos fiável</h2>
+        <ol>
+          <li><strong>Medir.</strong> Junta um maço do mesmo papel, aperta-o e mede com um paquímetro. Divide pelo número de folhas. Serve também o miolo de um livro já impresso com o mesmo papel.</li>
+          <li><strong>Ficha técnica.</strong> Todos os fabricantes publicam a espessura em micrómetros (µm), medida segundo a norma ISO 534. Pede-a à gráfica ou ao fornecedor.</li>
+          <li><strong>Tipo de papel.</strong> Se não tiveres mais nada, a calculadora usa um volume típico para cada família de papel. É uma estimativa: o mesmo tipo muda de fabricante para fabricante.</li>
+        </ol>
+
+        <h2>A encadernação</h2>
+        <h3>Colada (fresada ou serrotada)</h3>
+        <p>
+          O miolo é colado à capa pelo lombo, com cola PUR ou hotmelt. A largura da lombada é a soma das folhas. Nas
+          tabelas e fórmulas de gráficas que consultámos, não se acrescenta nada para a cola.
         </p>
         <h3>Cosida à linha</h3>
         <p>
-          Os cadernos mantêm-se dobrados e são cosidos com linha. Os cadernos dobrados e a linha acrescentam volume ao
-          lombo, por isso, com o mesmo papel, a lombada tende a ser maior do que numa colada. Quantos mais cadernos,
-          maior o acréscimo.
+          Os cadernos são cosidos uns aos outros antes de levarem a capa. A linha fica dentro de cada caderno e
+          engrossa o lombo, por isso, com o mesmo papel, uma lombada cosida é maior do que uma colada. Quanto vale
+          esse acréscimo depende da linha e da prensagem, e não encontrámos tabelas publicadas. O valor da calculadora
+          é uma estimativa nossa, que podes alterar: aqui, mais do que em qualquer outro ponto, vale a pena pedir o
+          número à gráfica ou medir uma maqueta.
         </p>
-        <div class="formula">
-          colada: lombada = miolo + camada de cola<br />
-          cosida: lombada = miolo + nº de cadernos × acréscimo por caderno
-        </div>
         <h3>A cavalo (agrafada)</h3>
         <p>
-          Na lombada a cavalo, a dobra central é a própria lombada, por isso não há lombada a desenhar. É o caso típico
-          de revistas e cadernos finos.
+          A dobra central é a própria lombada, por isso não há lombada para desenhar. É o caso das revistas e dos
+          catálogos finos.
         </p>
 
-        <h2>A capa</h2>
+        <h2>A capa conta duas vezes</h2>
         <p>
-          A capa dobra à volta do miolo, por isso a lombada desenhada na capa soma a espessura da capa <strong>dos dois
-          lados</strong>.
+          A capa dobra à volta do miolo. A largura exterior da lombada é, por isso, o miolo mais a espessura da capa
+          <strong>de um lado e do outro</strong>.
         </p>
         <div class="formula">
-          lombada na capa = miolo + encadernação + 2 × espessura da capa
+          lombada na capa = miolo + 2 × espessura da capa
         </div>
         <p>
-          Com uma capa de 300 µm, são mais 0,6 mm. Parece pouco, mas é suficiente para o texto da lombada sair
-          descentrado na estante. Numa lombada a cavalo, a capa não entra no cálculo.
+          Uma capa em couché silk de 300 g tem cerca de 0,28 mm, o que soma 0,56 mm à lombada. Uma cartolina de 300 g
+          pode chegar aos 0,40 mm. Há gráficas que publicam exatamente esta conta e outras que pedem só a medida do
+          miolo, por isso pergunta qual das duas a tua quer.
         </p>
 
-        <h2>Calibrar com um livro real</h2>
+        <h2>De onde vêm os valores</h2>
         <p>
-          Os valores de partida (cola, acréscimo por caderno e espessura da capa) são aproximações. Para acertar com a
-          tua gráfica, há duas formas: pedir a espessura do papel na ficha técnica e, se já tiveres um livro impresso,
-          medir a lombada e introduzi-la no passo 4. A calculadora ajusta a espessura do papel para bater com essa
-          medida. O ajuste vale para a combinação de papel e encadernação que mediste, por isso, para outro papel,
-          calibra de novo.
+          Os volumes de papel foram tirados de fichas técnicas de fabricantes (Sappi, The Navigator Company, Arctic
+          Paper e Holmen, entre outras), consultadas em dezembro de 2026. Depois comparámos a calculadora com a tabela
+          de lombadas que uma grande gráfica online europeia publica para brochuras coladas: em 158 combinações de papel
+          e número de páginas, a diferença média foi de 0,35 mm e a maior foi de 1 mm. A tabela está em milímetros
+          inteiros, por isso não dá para pedir mais.
+        </p>
+        <p>
+          Isto não dispensa a confirmação. As gráficas arredondam a lombada, trabalham com tolerância e podem usar um
+          papel diferente do que imaginas.
         </p>
 
         <div class="nota">
-          <strong>Conselho prático:</strong> antes de fechar a capa, pede à gráfica uma maqueta (dummy) com o papel real
-          e o número de páginas real. É a única forma de teres a certeza.
+          <strong>Conselho prático:</strong> deixa pelo menos 2 mm de margem de cada lado do texto da lombada e evita
+          uma mudança de cor exatamente na aresta. Para um trabalho importante, pede à gráfica uma maqueta com o papel
+          real e o número de páginas real: é a única forma de teres a certeza.
         </div>
 
         <h2>Erros comuns</h2>
         <ul>
-          <li><strong>Usar a gramagem como se fosse espessura.</strong> Um papel de mão alta é mais grosso do que um couché com a mesma gramagem. Vê o artigo sobre a <a href="/artigos/gramagem-do-papel-explicada/">gramagem e a mão do papel</a>.</li>
-          <li><strong>Esquecer a capa</strong>, ou desenhá-la com a largura do miolo.</li>
-          <li><strong>Usar valores de tabela</strong> para um trabalho real, em vez da espessura da ficha técnica.</li>
+          <li><strong>Usar a gramagem como se fosse espessura.</strong> Vê o artigo sobre a <a href="/artigos/gramagem-do-papel-explicada/">gramagem e a mão do papel</a>.</li>
+          <li><strong>Contar páginas como folhas</strong>, e ficar com uma lombada com o dobro do tamanho.</li>
+          <li><strong>Esquecer a capa</strong>, ou somá-la quando a gráfica pede só o miolo.</li>
+          <li><strong>Fechar a capa antes de fechar o miolo.</strong> Se o número de páginas mudar, a lombada muda.</li>
         </ul>
+
+        <AdSlot slot="ferramenta" />
 
         <h2>Saber mais</h2>
         <ul>

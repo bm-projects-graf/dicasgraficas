@@ -2,6 +2,8 @@
 import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import ConsentHead from '../components/ConsentHead.astro';
+import ConsentBanner from '../components/ConsentBanner.astro';
 import { ADSENSE_CLIENT, GA_MEASUREMENT_ID } from '../config';
 
 interface Props {
@@ -84,18 +86,9 @@ const jsonLd = schema ? baseSchema.concat(Array.isArray(schema) ? schema : [sche
   <!-- RSS -->
   <link rel="alternate" type="application/rss+xml" title="dicasgraficas.com" href="/rss.xml" />
 
-  <!-- Google Analytics 4 — carrega só se houver ID em src/config.ts -->
-  {GA_MEASUREMENT_ID && (
-    <>
-      <script async src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`}></script>
-      <script is:inline define:vars={{ gaId: GA_MEASUREMENT_ID }}>
-        window.dataLayer = window.dataLayer || [];
-        function gtag() { dataLayer.push(arguments); }
-        gtag('js', new Date());
-        gtag('config', gaId);
-      </script>
-    </>
-  )}
+  <!-- Consentimento: tem de vir antes de qualquer etiqueta da Google.
+       O Google Analytics só é carregado aqui dentro, e só depois de o visitante aceitar. -->
+  {(GA_MEASUREMENT_ID || ADSENSE_CLIENT) && <ConsentHead />}
 
   <!-- Google AdSense, carrega só quando ADSENSE_CLIENT está definido em src/config.ts -->
   {ADSENSE_CLIENT && (
@@ -103,6 +96,7 @@ const jsonLd = schema ? baseSchema.concat(Array.isArray(schema) ? schema : [sche
   )}
 </head>
 <body>
+  {GA_MEASUREMENT_ID && <ConsentBanner />}
   <Header />
   <main>
     <slot />

@@ -23,6 +23,8 @@
   .campo input, .campo select { width:100%; padding:0.6rem 0.7rem; border:1.5px solid var(--borda); border-radius:8px; font-size:1rem; font-family:inherit; background:#fff; color:var(--texto); }
   .campo input:focus, .campo select:focus { outline:none; border-color:var(--azul); }
   .nota-campo { font-size:0.84rem; color:var(--texto2); margin:0.1rem 0 0.4rem; }
+  .folha-info { font-size:0.9rem; margin:0.1rem 0 0.3rem; }
+  .folha-info strong { font-family:'IBM Plex Mono',monospace; color:var(--azul-escuro); }
   .check { display:flex; align-items:center; gap:0.5rem; margin:0.3rem 0 0.6rem; }
   .check input { width:18px; height:18px; }
   .check label { font-weight:600; font-size:0.9rem; }
@@ -37,6 +39,7 @@
   .detalhe .k { font-size:0.76rem; color:var(--texto2); }
   .detalhe .v { font-family:'IBM Plex Mono',monospace; font-weight:700; }
   .avisos { background:#FEF2F2; border:1px solid #F3B4B4; color:#7F1D1D; padding:0.7rem 0.9rem; border-radius:8px; font-size:0.88rem; margin-top:1rem; }
+  .dica { background:var(--aviso-bg); border-left:4px solid var(--aviso-borda); padding:0.8rem 1rem; border-radius:0 6px 6px 0; font-size:0.88rem; margin-top:1rem; }
   footer { margin-top:2rem; text-align:center; color:var(--texto2); font-size:0.82rem; }
   footer a { color:var(--azul); }
 </style>
@@ -45,59 +48,73 @@
 <div class="wrap">
   <header>
     <h1>📚 Calculadora de lombada</h1>
-    <p class="sub">Espessura da lombada de um livro ou catálogo, para desenhares a capa. Tem em conta o <strong>papel</strong>, a <strong>encadernação</strong> (colada, cosida ou a cavalo) e a <strong>capa</strong>.</p>
+    <p class="sub">A largura da lombada de um livro ou catálogo, para desenhares a capa. Conta com o <strong>papel</strong>, a <strong>encadernação</strong> (colada, cosida ou a cavalo) e a <strong>capa</strong>.</p>
   </header>
 
   <div class="aviso">
-    ⚠️ Os valores de partida (cola, acréscimo por caderno e espessura da capa) são <strong>aproximações</strong>, não dados de uma gráfica concreta. Para um trabalho real, usa a <strong>espessura (µm) da ficha técnica</strong> do papel e confirma a encadernação com a tua gráfica. Se tiveres um livro já impresso, a <strong>calibração</strong> (passo 4) é a forma mais fiável de bater certo.
+    ⚠️ Os valores de papel vêm de <strong>fichas técnicas de fabricantes</strong> e são típicos, não exatos: o mesmo tipo de papel muda de fabricante para fabricante. Para um trabalho real, usa a <strong>espessura da ficha técnica</strong> ou <strong>mede um maço de folhas</strong> (opções no passo 1), e confirma a medida com a tua gráfica.
   </div>
 
   <div class="card">
     <h2>1. Miolo</h2>
     <div class="linha">
-      <div class="campo"><label for="paginas">Nº de páginas (par)</label><input type="number" id="paginas" min="2" step="2" value="200" /></div>
-      <div class="campo"><label for="fonte">A espessura do papel vem</label>
+      <div class="campo"><label for="paginas">Nº de páginas do miolo (par)</label><input type="number" id="paginas" min="2" step="2" value="200" /></div>
+      <div class="campo"><label for="fonte">Como sabes a espessura do papel?</label>
         <select id="fonte">
-          <option value="calc" selected>De gramagem × volume (estimativa)</option>
-          <option value="ficha">Da ficha técnica, em µm (mais exato)</option>
+          <option value="tipo" selected>Pelo tipo de papel e gramagem (estimativa)</option>
+          <option value="ficha">Pela ficha técnica, em µm (exato)</option>
+          <option value="medida">Medi um maço de folhas ou um livro (exato)</option>
         </select>
       </div>
     </div>
-    <div id="boxCalc">
+
+    <div id="boxTipo">
       <div class="linha">
         <div class="campo"><label for="gramagem">Gramagem do miolo (g/m²)</label><input type="number" id="gramagem" min="1" step="1" value="90" /></div>
         <div class="campo"><label for="tipo">Tipo de papel</label>
           <select id="tipo">
-            <option value="0.80">Couché (revestido), volume ~0,80</option>
-            <option value="1.15" selected>IOR / offset (não revestido), volume ~1,15</option>
-            <option value="1.65">Ibérico / avolumado, volume ~1,65</option>
+            <option value="0.74">Couché brilho, volume ~0,74</option>
+            <option value="0.83">Couché mate ou silk, volume ~0,83</option>
+            <option value="1.25" selected>Offset / IOR (não revestido), volume ~1,25</option>
+            <option value="1.5">Papel de volume para livro, ~1,5</option>
+            <option value="1.8">Papel de volume para livro, ~1,8</option>
             <option value="custom">Outro (indicar o volume)</option>
           </select>
         </div>
       </div>
       <div class="linha" id="boxVol" hidden>
-        <div class="campo"><label for="volCustom">Volume / mão (cm³/g)</label><input type="number" id="volCustom" min="0.5" max="2.5" step="0.01" value="1.15" /></div>
+        <div class="campo"><label for="volCustom">Volume / mão (cm³/g)</label><input type="number" id="volCustom" min="0.5" max="2.5" step="0.01" value="1.25" /></div>
       </div>
-      <p class="nota-campo">Espessura de 1 folha: <strong id="espCalc">—</strong></p>
+      <p class="nota-campo" id="dicaTipo"></p>
     </div>
+
     <div id="boxFicha" hidden>
-      <div class="campo"><label for="caliper">Espessura de 1 folha (µm)</label><input type="number" id="caliper" min="10" step="1" value="104" /></div>
-      <p class="nota-campo">Procura «espessura» ou «caliper» na ficha técnica do papel (medida segundo a norma ISO 534). É o valor mais exato que tens.</p>
+      <div class="campo"><label for="caliper">Espessura de 1 folha (µm)</label><input type="number" id="caliper" min="10" step="1" value="113" /></div>
+      <p class="nota-campo">Procura «espessura» (thickness, caliper) na ficha técnica do papel, medida segundo a norma ISO 534. Pede-a à gráfica ou ao fornecedor do papel.</p>
     </div>
+
+    <div id="boxMedida" hidden>
+      <div class="linha">
+        <div class="campo"><label for="medPag">Nº de páginas do maço medido</label><input type="number" id="medPag" min="2" step="2" value="200" /></div>
+        <div class="campo"><label for="medMm">Espessura medida (mm)</label><input type="number" id="medMm" min="0" step="0.1" value="11.5" /></div>
+      </div>
+      <p class="nota-campo">Junta um maço do <strong>mesmo papel</strong> (ou usa o miolo de um livro já impresso, sem a capa), aperta bem e mede com um paquímetro. Conta em páginas: <strong>100 folhas são 200 páginas</strong>. Quanto maior o maço, mais exata a medida.</p>
+    </div>
+
+    <p class="folha-info">Espessura de 1 folha: <strong id="espFolha">—</strong></p>
   </div>
 
   <div class="card">
     <h2>2. Encadernação</h2>
     <div class="campo"><label for="encad">Tipo</label>
       <select id="encad">
-        <option value="colada" selected>Colada ou serrotada (PUR ou hotmelt)</option>
-        <option value="cosida">Cosida à linha (cadernos dobrados)</option>
+        <option value="colada" selected>Colada (fresada ou serrotada), PUR ou hotmelt</option>
+        <option value="cosida">Cosida à linha</option>
         <option value="cavalo">A cavalo (agrafada): sem lombada</option>
       </select>
     </div>
     <div id="boxColada">
-      <div class="campo"><label for="cola">Camada de cola (mm)</label><input type="number" id="cola" min="0" step="0.05" value="0.5" /></div>
-      <p class="nota-campo">Na colada as dobras são fresadas, por isso a lombada fica perto da soma das folhas, mais a cola. Valor de partida: confirma com a gráfica, ou põe 0 se ela não a contar.</p>
+      <p class="nota-campo">Na lombada colada, a largura é a soma das folhas do miolo. Nas tabelas e fórmulas de gráficas que consultámos, não se soma nada para a cola.</p>
     </div>
     <div id="boxCosida" hidden>
       <div class="linha">
@@ -108,43 +125,57 @@
             <option value="32">32 páginas</option>
           </select>
         </div>
-        <div class="campo"><label for="acresc">Acréscimo por caderno (mm)</label><input type="number" id="acresc" min="0" step="0.01" value="0.10" /></div>
+        <div class="campo"><label for="acresc">Acréscimo da costura por caderno (mm)</label><input type="number" id="acresc" min="0" step="0.01" value="0.10" /></div>
       </div>
-      <p class="nota-campo">Cada caderno dobrado e a linha acrescentam volume ao lombo, por isso uma lombada cosida tende a ser maior do que uma colada com o mesmo papel. Valor de partida: calibra com a gráfica.</p>
+      <p class="nota-campo">A linha de cada caderno acrescenta volume ao lombo, por isso uma lombada cosida fica maior do que uma colada com o mesmo papel. <strong>Este valor é uma estimativa nossa</strong>, não encontrámos tabelas publicadas: depende da linha e da prensagem. Pede-o à gráfica ou mede uma maqueta.</p>
     </div>
     <div id="boxCavalo" hidden>
-      <p class="nota-campo">Na lombada a cavalo, a dobra central é a própria lombada. Não há lombada a desenhar, e a capa não a aumenta. É o caso típico de revistas e cadernos finos.</p>
+      <p class="nota-campo">Num trabalho agrafado a cavalo, a dobra central é a própria lombada: não há lombada para desenhar. É o caso das revistas e dos catálogos finos.</p>
+    </div>
+    <div id="boxFolga">
+      <div class="campo"><label for="folga">Folga pedida pela gráfica (mm)</label><input type="number" id="folga" min="0" step="0.1" value="0" /></div>
+      <p class="nota-campo">Algumas gráficas somam uma folga fixa à lombada. Se a tua não te indicar nenhuma, deixa 0.</p>
     </div>
   </div>
 
-  <div class="card">
+  <div class="card" id="cardCapa">
     <h2>3. Capa</h2>
-    <div class="check"><input type="checkbox" id="temCapa" checked /><label for="temCapa">Incluir a capa na lombada desenhada</label></div>
-    <div class="campo" id="boxCapa"><label for="capaUm">Espessura da capa (µm)</label><input type="number" id="capaUm" min="0" step="1" value="300" /></div>
-    <p class="nota-campo">A capa dobra à volta do miolo, por isso a lombada desenhada soma a espessura da capa <strong>dos dois lados</strong>. O valor de 300 µm é um exemplo de cartolina de 300 g: confirma na ficha técnica.</p>
+    <div class="check"><input type="checkbox" id="temCapa" checked /><label for="temCapa">Somar a espessura da capa (dos dois lados)</label></div>
+    <div class="linha" id="boxCapa">
+      <div class="campo"><label for="capaTipo">Material da capa</label>
+        <select id="capaTipo">
+          <option value="282" selected>Couché mate ou silk 300 g (≈ 282 µm)</option>
+          <option value="225">Couché mate ou silk 250 g (≈ 225 µm)</option>
+          <option value="347">Couché mate ou silk 350 g (≈ 347 µm)</option>
+          <option value="228">Couché brilho 300 g (≈ 228 µm)</option>
+          <option value="185">Couché brilho 250 g (≈ 185 µm)</option>
+          <option value="300">Cartolina 240 g (≈ 300 µm)</option>
+          <option value="395">Cartolina 300 g (≈ 395 µm)</option>
+          <option value="custom">Outro (indicar a espessura)</option>
+        </select>
+      </div>
+      <div class="campo"><label for="capaUm">Espessura da capa (µm)</label><input type="number" id="capaUm" min="0" step="1" value="282" /></div>
+    </div>
+    <p class="nota-campo">A capa dobra à volta do miolo, por isso a largura exterior da lombada soma a espessura da capa <strong>duas vezes</strong>. Há gráficas que publicam exatamente esta conta (miolo + 2 × capa) e outras que pedem só o miolo: se for o caso da tua, desliga esta opção. As cartolinas variam muito entre fabricantes: confirma na ficha técnica.</p>
   </div>
 
   <div class="card">
-    <h2>4. Calibração (opcional)</h2>
-    <div class="campo"><label for="calib">Lombada medida num livro já impresso, com o mesmo papel e encadernação (mm)</label><input type="number" id="calib" min="0" step="0.1" /></div>
-    <p class="nota-campo">Se preencheres, a calculadora ajusta a espessura do papel para bater com essa medida. Ajusta só o miolo, não a cola, o acréscimo da encadernação nem a capa. Fator de ajuste: <strong id="fatorV">sem calibração</strong>. O ajuste não fica guardado: volta a introduzi-lo para outro papel.</p>
-  </div>
-
-  <div class="card">
-    <h2>5. Resultado</h2>
+    <h2>4. Resultado</h2>
     <div class="grande">
-      <div class="lbl">Lombada a desenhar na capa</div>
+      <div class="lbl" id="lblResultado">Lombada a desenhar na capa</div>
       <div class="val" id="lombadaCapa">—</div>
       <div class="sub2" id="subCapa"></div>
     </div>
     <div class="detalhe">
       <div class="item"><div class="k">Miolo (folhas × espessura)</div><div class="v" id="vMiolo">—</div></div>
-      <div class="item"><div class="k">Encadernação</div><div class="v" id="vEncad">—</div></div>
       <div class="item"><div class="k">Capa (2 × espessura)</div><div class="v" id="vCapa">—</div></div>
+      <div class="item"><div class="k">Costura</div><div class="v" id="vCostura">—</div></div>
+      <div class="item"><div class="k">Folga da gráfica</div><div class="v" id="vFolga">—</div></div>
       <div class="item"><div class="k">Folhas (páginas ÷ 2)</div><div class="v" id="vFolhas">—</div></div>
       <div class="item"><div class="k">Espessura de 1 folha</div><div class="v" id="vFolha">—</div></div>
     </div>
     <div class="avisos" id="avisos" hidden></div>
+    <div class="dica" id="dicaFinal">As gráficas arredondam a lombada (muitas ao milímetro) e trabalham com tolerância. Deixa pelo menos <strong>2 mm de margem</strong> de cada lado do texto da lombada e evita cortes de cor exatamente na aresta.</div>
   </div>
 
   <footer><a href="https://dicasgraficas.com" target="_blank" rel="noopener">dicasgraficas.com</a> · um projeto da Onda Grafe</footer>
@@ -158,15 +189,31 @@
   function num(id) { var v = parseFloat($(id).value); return isNaN(v) ? 0 : v; }
   function f1(x) { return x.toFixed(1).replace(".", ","); }
   function f2(x) { return x.toFixed(2).replace(".", ","); }
-  function f3(x) { return x.toFixed(3).replace(".", ","); }
   function fmtUm(t) { var x = Math.round(t * 1000 * 10) / 10; return (x % 1 === 0 ? String(x) : x.toFixed(1).replace(".", ",")) + " µm"; }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
 
-  // Espessura de 1 folha, em mm: da ficha técnica (µm) ou de gramagem × volume
+  // Volumes típicos, de fichas técnicas de fabricantes (ISO 534):
+  //   couché brilho 0,74 · couché silk 0,82 a 0,84 · offset 1,20 a 1,33 (70 a 120 g) · papéis de volume 1,5 / 1,8
+  var DICAS = {
+    "0.74": "Nas fichas técnicas, o couché brilho anda pelos 0,74 entre 90 e 250 g.",
+    "0.83": "Nas fichas técnicas, o couché silk anda entre 0,82 e 0,84 até 200 g. Há papéis mate com mais volume (0,90 ou mais): nesses, usa a ficha técnica.",
+    "1.25": "Entre 70 e 120 g, o offset varia de 1,20 a 1,33 conforme o fabricante.",
+    "1.25pesado": "Acima de 120 g, o volume do offset desce para cerca de 1,10 a 1,18: este valor fica por excesso. Usa a ficha técnica ou escolhe «Outro».",
+    "1.5": "Os papéis de volume são vendidos pelo próprio volume (1,5, 1,8 ou 2,0): confirma qual é o teu.",
+    "1.8": "Os papéis de volume são vendidos pelo próprio volume (1,5, 1,8 ou 2,0): confirma qual é o teu.",
+    "custom": "O volume (ou mão) vem na ficha técnica do papel, em cm³/g."
+  };
+
+  function volumeAtual() {
+    return $("tipo").value === "custom" ? num("volCustom") : parseFloat($("tipo").value);
+  }
+
+  // Espessura de 1 folha, em mm
   function espessuraFolha() {
-    if ($("fonte").value === "ficha") return num("caliper") / 1000;
-    var vol = $("tipo").value === "custom" ? num("volCustom") : parseFloat($("tipo").value);
-    return num("gramagem") * (vol || 0) / 1000;
+    var f = $("fonte").value;
+    if (f === "ficha") return num("caliper") / 1000;
+    if (f === "medida") { var folhasMed = num("medPag") / 2; return folhasMed > 0 ? num("medMm") / folhasMed : 0; }
+    return num("gramagem") * (volumeAtual() || 0) / 1000;
   }
 
   function calcular() {
@@ -177,91 +224,117 @@
     var t = espessuraFolha();
 
     if (paginas > 0 && paginas % 2 === 1) avisos.push("O nº de páginas tem de ser par, porque cada folha tem duas páginas. Contei a folha a mais.");
-    if (!cavalo && t <= 0) avisos.push("Indica a gramagem e o volume, ou a espessura da ficha técnica.");
+    if (!cavalo && t <= 0) avisos.push("Faltam dados para saber a espessura do papel (passo 1).");
+    if (!cavalo && t > 0 && (t < 0.03 || t > 0.6)) avisos.push("A espessura de uma folha deu " + fmtUm(t) + ", o que é pouco habitual. Confirma os valores (atenção: 1 folha são 2 páginas).");
 
-    // miolo: folhas soltas × espessura de uma folha (a cavalo não tem lombada)
+    // miolo: nº de folhas × espessura de uma folha
     var folhas = Math.ceil(Math.max(0, paginas) / 2);
     var miolo = cavalo ? 0 : folhas * t;
 
-    // encadernação: a colada soma a cola; a cosida soma um acréscimo por caderno
-    var encadMm = 0, nCad = 0;
-    if (encad === "colada") encadMm = Math.max(0, num("cola"));
+    // costura: só na cosida à linha, um acréscimo por caderno
+    var costura = 0, nCad = 0;
     if (encad === "cosida") {
       var pc = parseInt($("pagsCaderno").value, 10) || 16;
       nCad = Math.max(1, Math.ceil(paginas / pc));
-      encadMm = nCad * Math.max(0, num("acresc"));
+      costura = nCad * Math.max(0, num("acresc"));
     }
 
-    // capa: dobra à volta, conta dos dois lados; a cavalo não entra
+    var folga = cavalo ? 0 : Math.max(0, num("folga"));
+
+    // capa: dobra à volta do miolo, conta duas vezes; a cavalo não entra
     var temCapa = $("temCapa").checked && !cavalo;
     var capaMm = temCapa ? 2 * Math.max(0, num("capaUm")) / 1000 : 0;
 
-    // calibração: ajusta só a espessura do papel (o miolo)
-    var fator = null;
-    if (!cavalo && miolo > 0 && $("calib").value.trim() !== "") {
-      var alvo = num("calib") - capaMm - encadMm;
-      if (alvo > 0) { fator = alvo / miolo; miolo = miolo * fator; }
-      else avisos.push("A medida de calibração é menor do que a capa e a encadernação somadas. Confirma o valor.");
-    }
-    $("fatorV").textContent = fator !== null ? f3(fator) : "sem calibração";
-
-    var total = cavalo ? 0 : miolo + encadMm + capaMm;
+    var total = cavalo ? 0 : miolo + costura + folga + capaMm;
     var temDados = paginas > 0 && (cavalo || t > 0);
 
-    $("espCalc").textContent = t > 0 ? fmtUm(t) : "—";
+    $("espFolha").textContent = t > 0 ? fmtUm(t) : "—";
+    $("lblResultado").textContent = temCapa || cavalo ? "Lombada a desenhar na capa" : "Lombada (só o miolo, sem a capa)";
 
     if (!temDados) {
       $("lombadaCapa").textContent = "—";
       $("subCapa").textContent = "";
-      ["vMiolo", "vEncad", "vCapa", "vFolhas", "vFolha"].forEach(function (id) { $(id).textContent = "—"; });
+      ["vMiolo", "vCapa", "vCostura", "vFolga", "vFolhas", "vFolha"].forEach(function (id) { $(id).textContent = "—"; });
     } else {
       $("lombadaCapa").innerHTML = f1(total) + " <small>mm</small>";
-      $("subCapa").textContent = cavalo
-        ? "Sem lombada: a dobra central é a lombada."
-        : "miolo " + f2(miolo) + " + encadernação " + f2(encadMm) + " + capa " + f2(capaMm) + " mm";
+      if (cavalo) {
+        $("subCapa").textContent = "Sem lombada: a dobra central é a lombada.";
+      } else {
+        var partes = ["miolo " + f2(miolo)];
+        if (costura > 0) partes.push("costura " + f2(costura));
+        if (folga > 0) partes.push("folga " + f2(folga));
+        if (capaMm > 0) partes.push("capa " + f2(capaMm));
+        $("subCapa").textContent = partes.join(" + ") + " mm";
+      }
       $("vMiolo").textContent = cavalo ? "—" : f2(miolo) + " mm";
-      if (cavalo) $("vEncad").textContent = "—";
-      else if (encad === "cosida") $("vEncad").textContent = f2(encadMm) + " mm (" + nCad + (nCad === 1 ? " caderno)" : " cadernos)");
-      else $("vEncad").textContent = f2(encadMm) + " mm (cola)";
-      $("vCapa").textContent = cavalo ? "não aplicável" : (temCapa ? f2(capaMm) + " mm" : "sem capa");
+      $("vCapa").textContent = cavalo ? "não se aplica" : (temCapa ? f2(capaMm) + " mm" : "não somada");
+      $("vCostura").textContent = encad === "cosida" ? f2(costura) + " mm (" + nCad + (nCad === 1 ? " caderno)" : " cadernos)") : "não se aplica";
+      $("vFolga").textContent = cavalo ? "não se aplica" : f2(folga) + " mm";
       $("vFolhas").textContent = folhas + (folhas === 1 ? " folha" : " folhas");
       $("vFolha").textContent = t > 0 ? fmtUm(t) : "—";
+      if (!cavalo && total > 0 && total < 3) avisos.push("Com menos de 3 mm, muitas gráficas não fazem lombada colada e não há espaço para texto na lombada. Confirma se o trabalho não deve ser agrafado a cavalo.");
     }
 
     var box = $("avisos");
     box.hidden = avisos.length === 0;
     box.innerHTML = avisos.map(function (a) { return "⚠️ " + esc(a); }).join("<br>");
+    $("dicaFinal").hidden = cavalo || !temDados;
     postHeight();
   }
 
   function atualizarUI() {
-    var ficha = $("fonte").value === "ficha";
-    $("boxCalc").hidden = ficha;
-    $("boxFicha").hidden = !ficha;
+    var f = $("fonte").value;
+    $("boxTipo").hidden = f !== "tipo";
+    $("boxFicha").hidden = f !== "ficha";
+    $("boxMedida").hidden = f !== "medida";
     $("boxVol").hidden = $("tipo").value !== "custom";
+
+    var tipo = $("tipo").value;
+    var chave = (tipo === "1.25" && num("gramagem") > 120) ? "1.25pesado" : tipo;
+    $("dicaTipo").textContent = DICAS[chave] || "";
+
     var e = $("encad").value;
     $("boxColada").hidden = e !== "colada";
     $("boxCosida").hidden = e !== "cosida";
     $("boxCavalo").hidden = e !== "cavalo";
+    $("boxFolga").hidden = e === "cavalo";
+    $("cardCapa").hidden = e === "cavalo";
     $("boxCapa").hidden = !$("temCapa").checked;
     calcular();
   }
 
-  // hook de teste (compatível com a versão anterior): miolo puro, sem cola, capa nem calibração
+  // o seletor de material preenche a espessura; se o valor for mexido à mão, passa a «Outro»
+  function capaDoSeletor() {
+    var v = $("capaTipo").value;
+    if (v !== "custom") $("capaUm").value = v;
+    calcular();
+  }
+  function capaDoValor() {
+    var v = String(Math.round(num("capaUm")));
+    var sel = $("capaTipo"), achou = false;
+    for (var i = 0; i < sel.options.length; i++) { if (sel.options[i].value === v) { sel.value = v; achou = true; break; } }
+    if (!achou) sel.value = "custom";
+    calcular();
+  }
+
+  // hook de teste (compatível com as versões anteriores): só o miolo, sem capa, costura nem folga
   window.__lombada = function (p, g, v) {
-    $("fonte").value = "calc";
+    $("fonte").value = "tipo";
     $("paginas").value = p; $("gramagem").value = g;
     $("tipo").value = "custom"; $("volCustom").value = v;
-    $("encad").value = "colada"; $("cola").value = 0;
-    $("temCapa").checked = false; $("calib").value = "";
+    $("encad").value = "colada"; $("folga").value = 0;
+    $("temCapa").checked = false;
     atualizarUI();
     return $("lombadaCapa").textContent;
   };
 
-  ["fonte", "tipo", "encad", "temCapa"].forEach(function (id) {
-    $(id).addEventListener("change", atualizarUI);
-  });
-  ["paginas", "gramagem", "volCustom", "caliper", "cola", "pagsCaderno", "acresc", "capaUm", "calib"].forEach(function (id) {
+  ["fonte", "tipo", "encad", "temCapa"].forEach(function (id) { $(id).addEventListener("change", atualizarUI); });
+  $("gramagem").addEventListener("input", atualizarUI);
+  $("gramagem").addEventListener("change", atualizarUI);
+  $("capaTipo").addEventListener("change", capaDoSeletor);
+  $("capaUm").addEventListener("input", capaDoValor);
+  $("capaUm").addEventListener("change", capaDoValor);
+  ["paginas", "volCustom", "caliper", "medPag", "medMm", "pagsCaderno", "acresc", "folga"].forEach(function (id) {
     $(id).addEventListener("input", calcular);
     $(id).addEventListener("change", calcular);
   });
