@@ -1,21 +1,57 @@
 ---
 import Base from '../layouts/Base.astro';
 import AdSlot from '../components/AdSlot.astro';
+
+// Respostas diretas ao que se procura no Google sobre esta página ("quanto pesa
+// uma folha de papel", "peso de uma resma A4", "quanto pesa um livro de 500
+// páginas"). Os valores são calculados aqui, com a mesma conta do conversor:
+// peso teórico = área (m²) × gramagem (g/m²).
+const num = (v: number, casas: number) =>
+  v.toLocaleString('pt-PT', { minimumFractionDigits: casas, maximumFractionDigits: casas });
+const umaFolha = (g: number) => `${num(g, 2)} g`;
+const pesoTotal = (g: number) => (g < 1000 ? `${num(g, 0)} g` : `${num(g / 1000, 2)} kg`);
+const area = (larguraMm: number, alturaMm: number) => (larguraMm / 1000) * (alturaMm / 1000);
+
+const A4 = area(210, 297);
+const tabelaA4 = [70, 80, 90, 100, 120, 150, 200, 250, 300, 350].map((g) => ({
+  g,
+  folha: umaFolha(A4 * g),
+  cem: pesoTotal(A4 * g * 100),
+  resma: pesoTotal(A4 * g * 500)
+}));
+const folhasPorKg = Math.round(1000 / (A4 * 80));
+
+const tabelaFormatos = [
+  { nome: 'A5', l: 148, a: 210 },
+  { nome: 'A4', l: 210, a: 297 },
+  { nome: 'A3', l: 297, a: 420 },
+  { nome: 'SRA3', l: 320, a: 450 },
+  { nome: 'Formato de máquina', l: 700, a: 1000 }
+].map((f) => ({
+  ...f,
+  medidas: `${f.l} × ${f.a} mm`,
+  folha: umaFolha(area(f.l, f.a) * 80),
+  resma: pesoTotal(area(f.l, f.a) * 80 * 500)
+}));
+
+// Livro de 500 páginas = 250 folhas, 15 × 23 cm, papel de 80 g (só o miolo).
+const livroMiolo = pesoTotal(area(150, 230) * 80 * 250);
 ---
 
 <Base
-  title="Conversor de folhas e peso (kg) | dicasgraficas.com"
-  description="Converte entre número de folhas e peso em kg, a partir do formato e da gramagem do papel, nos dois sentidos. A ferramenta de cálculo que as gráficas usam todos os dias."
+  title="Quanto pesa uma folha de papel? Conversor de folhas e kg | dicasgraficas.com"
+  description="Uma folha A4 de 80 g pesa 4,99 g e uma resma de 500 folhas pesa cerca de 2,5 kg. Calcula o peso de qualquer papel pelo formato e pela gramagem, nos dois sentidos."
 >
   <div class="static-page">
     <div class="container">
       <div class="category-header" style="border-bottom: none; padding-bottom: 1rem; --cat: #B45309;">
         <div class="eyebrow">Ferramenta interativa</div>
-        <h1>Conversor de folhas ↔ peso</h1>
+        <h1>Quanto pesa o papel: conversor de folhas ↔ peso</h1>
         <p>
-          Um dos cálculos mais usados numa gráfica: saber quantos <strong>quilos</strong> pesam X folhas de um
-          determinado formato e gramagem, ou, ao contrário, quantas <strong>folhas</strong> cabem em X quilos.
-          Escreve o formato (em mm) e a gramagem e converte nos dois sentidos, funciona para qualquer tamanho.
+          Uma folha A4 de 80 g pesa <strong>4,99 g</strong> e uma resma de 500 folhas pesa cerca de
+          <strong>2,5 kg</strong>. Para qualquer outro formato ou gramagem, escreve as medidas em milímetros e
+          converte nos dois sentidos: quantos <strong>quilos</strong> pesam X folhas, ou quantas
+          <strong>folhas</strong> há em X quilos.
         </p>
       </div>
 
@@ -28,10 +64,63 @@ import AdSlot from '../components/AdSlot.astro';
       ></iframe>
 
       <div class="tool-content" style="--cat: #B45309">
+        <h2>Quanto pesa uma folha de papel A4</h2>
+        <p>
+          Depende da gramagem. Estes são os pesos teóricos de uma folha A4 (210 × 297 mm) nas gramagens mais
+          usadas, do papel de escritório ao cartão:
+        </p>
+        <div class="tabela-wrap">
+          <table>
+            <thead>
+              <tr><th scope="col">Gramagem</th><th scope="col">1 folha</th><th scope="col">100 folhas</th><th scope="col">Resma (500 folhas)</th></tr>
+            </thead>
+            <tbody>
+              {tabelaA4.map((l) => (
+                <tr class={l.g === 80 ? 'destaque' : undefined}>
+                  <th scope="row">{l.g} g</th><td>{l.folha}</td><td>{l.cem}</td><td>{l.resma}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p>
+          O papel de escritório mais comum é o de 80 g. Ao contrário, um quilo de papel A4 de 80 g tem cerca de
+          <strong>{folhasPorKg} folhas</strong>.
+        </p>
+
+        <h2>E noutros formatos</h2>
+        <p>Com o mesmo papel de 80 g, o peso cresce com a área da folha:</p>
+        <div class="tabela-wrap">
+          <table>
+            <thead>
+              <tr><th scope="col">Formato</th><th scope="col">Medidas</th><th scope="col">1 folha</th><th scope="col">500 folhas</th></tr>
+            </thead>
+            <tbody>
+              {tabelaFormatos.map((f) => (
+                <tr>
+                  <th scope="row">{f.nome}</th><td>{f.medidas}</td><td>{f.folha}</td><td>{f.resma}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p>
+          O SRA3 é o formato das máquinas de impressão digital e o 70 × 100 cm é um formato de máquina do offset.
+          Vê todos em <a href="/artigos/formatos-de-papel-a-b-c-sra/">formatos de papel</a>.
+        </p>
+
+        <h2>Quanto pesa um livro de 500 páginas</h2>
+        <p>
+          500 páginas são 250 folhas, porque cada folha tem duas páginas. Num livro de 15 × 23 cm em papel de
+          80 g, o miolo pesa <strong>{livroMiolo}</strong>. Com uma capa mole, o livro fica perto dos 0,7 kg.
+          Para saber também a espessura do livro, usa a <a href="/calculadora-de-lombada/">calculadora de lombada</a>.
+        </p>
+
         <h2>A conta que as gráficas fazem todos os dias</h2>
         <p>
           O papel <strong>compra-se ao quilo</strong>, mas os trabalhos contam-se <strong>em folhas</strong>. A ponte
-          entre os dois é a <strong>gramagem</strong>, que é literalmente o peso de um metro quadrado daquele papel.
+          entre os dois é a <strong>gramagem</strong> (no Brasil, gramatura), que é literalmente o peso de um metro
+          quadrado daquele papel.
         </p>
         <div class="formula">
           peso de 1 folha (g) = largura (m) × altura (m) × gramagem (g/m²)<br />

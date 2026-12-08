@@ -1322,6 +1322,21 @@ article[style*="--cat"] .article-body a { color: var(--cat); }
   background: var(--color-bg-soft); border: 1px solid var(--color-border);
   border-radius: 10px; padding: 0.9rem 1.1rem; margin: 1.3rem 0; font-size: 0.94rem;
 }
+/* Tabelas de valores (ex.: pesos do papel no conversor). Em ecrãs estreitos a
+   tabela desliza na horizontal, dentro do .tabela-wrap, em vez de sair da página. */
+.tool-content .tabela-wrap { overflow-x: auto; margin: 1.1rem 0 1.2rem; }
+.tool-content table { width: 100%; border-collapse: collapse; font-size: 0.95rem; font-variant-numeric: tabular-nums; }
+.tool-content th, .tool-content td {
+  padding: 0.55rem 0.75rem; text-align: right; white-space: nowrap;
+  border-bottom: 1px solid var(--color-border);
+}
+.tool-content th:first-child, .tool-content td:first-child { text-align: left; }
+.tool-content thead th {
+  font-size: 0.8rem; font-weight: 700; color: var(--color-text-secondary);
+  border-bottom: 2px solid var(--cat, var(--color-primary));
+}
+.tool-content tbody th { font-weight: 600; }
+.tool-content tbody tr.destaque th, .tool-content tbody tr.destaque td { background: var(--color-bg-section); font-weight: 700; }
 
 /* --- Aviso de consentimento de cookies (estatísticas) --- */
 .consent {
