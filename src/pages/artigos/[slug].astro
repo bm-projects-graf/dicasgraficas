@@ -52,11 +52,10 @@ const schema = [
       '@id': `${siteUrl}/#autor`,
       name: 'Bruno Miguel Vieira Moluras',
       alternateName: 'Bruno Moluras',
-      jobTitle: 'CEO da Onda Grafe e vice-presidente da APIGRAF',
-      description: 'Profissional de artes gráficas desde 1994. CEO da Onda Grafe e vice-presidente da APIGRAF.',
+      jobTitle: 'CEO da Onda Grafe',
+      description: 'Profissional de artes gráficas desde 1994. CEO da Onda Grafe.',
       url: `${siteUrl}/sobre/`,
       worksFor: { '@id': `${siteUrl}/#organization` },
-      memberOf: { '@type': 'Organization', name: 'APIGRAF', url: 'https://www.apigraf.pt' },
       knowsAbout: ['Artes gráficas', 'Impressão offset', 'Pré-impressão', 'Gestão de cor', 'Papel', 'Acabamentos gráficos', 'Encadernação']
     },
     publisher: { '@id': `${siteUrl}/#organization` }
@@ -93,7 +92,7 @@ const schema = [
         <h1 class="masthead-title">{article.data.title}</h1>
         <p class="masthead-desc">{article.data.description}</p>
         <div class="masthead-info">
-          <span class="masthead-autor">por <strong>Bruno Moluras</strong>, CEO da Onda Grafe e vice-presidente da APIGRAF</span>
+          <span class="masthead-autor">por <strong>Bruno Moluras</strong>, CEO da Onda Grafe</span>
           {article.data.readingTime && <span class="masthead-tempo">{article.data.readingTime} de leitura</span>}
         </div>
       </div>
