@@ -4,7 +4,7 @@ import Base from '../layouts/Base.astro';
 
 <Base
   title="Calculadora de lombada | dicasgraficas.com"
-  description="Calcula a espessura exata da lombada de um livro ou catálogo (lombada quadrada/colada) a partir do número de páginas, da gramagem e do tipo de papel do miolo."
+  description="Calcula a espessura da lombada de um livro ou catálogo, colado, cosido ou a cavalo, com a capa e a calibração com um livro já impresso. Para desenhares a capa sem erros."
 >
   <div class="static-page">
     <div class="container">
@@ -12,9 +12,9 @@ import Base from '../layouts/Base.astro';
         <div class="eyebrow">Ferramenta interativa</div>
         <h1>Calculadora de lombada</h1>
         <p>
-          Para livros e catálogos de <strong>lombada quadrada (colada)</strong>: indica o número de páginas, a
-          gramagem e o tipo de papel do miolo, e descobre a <strong>espessura exata da lombada</strong> em
-          milímetros, para fazeres a capa sem erros.
+          Descobre a <strong>espessura exata da lombada</strong> para desenhares a capa. Indica o papel, a
+          encadernação (colada, cosida ou a cavalo) e a capa, e, se já tiveres um livro impresso, calibra com a
+          medida real.
         </p>
       </div>
 
@@ -22,64 +22,81 @@ import Base from '../layouts/Base.astro';
         style="width: 100%; border: 1px solid var(--color-border); border-radius: 12px; min-height: 560px; background: #FAF6EF;"></iframe>
 
       <div class="tool-content" style="--cat: #7C3AED">
-        <h2>Como se calcula a lombada</h2>
+        <h2>Como a lombada se calcula</h2>
         <p>
-          Tudo parte da <strong>espessura de uma folha</strong>. O papel não se mede em milímetros na ficha de
-          encomenda, mede-se em <strong>gramagem</strong> (g/m²), que é peso, não espessura. A ponte entre as duas
-          é o <strong>volume</strong> (também chamado "mão" do papel), que diz quanta espessura cada grama ocupa.
+          Tudo parte da <strong>espessura de uma folha</strong>. Na ficha de encomenda, o papel vem em gramagem (g/m²),
+          que é peso e não espessura. A ponte entre as duas é o <strong>volume</strong> do papel (a "mão"), ou então a
+          espessura medida diretamente, em micrómetros (µm), que é o dado mais exato que a tua gráfica te pode dar.
         </p>
         <div class="formula">
           espessura de 1 folha (mm) = gramagem × volume ÷ 1000<br />
           miolo (mm) = (nº de páginas ÷ 2) × espessura de 1 folha
         </div>
         <p>
-          Dividimos as páginas por dois porque <strong>uma folha tem duas páginas</strong> (frente e verso). Um livro
-          de 200 páginas tem 100 folhas. É por isto que o número de páginas de um livro é quase sempre par.
+          Dividimos as páginas por dois porque <strong>uma folha tem duas páginas</strong>. Um livro de 200 páginas tem
+          100 folhas.
         </p>
 
-        <h2>Porque é que a mesma gramagem dá lombadas diferentes</h2>
+        <h2>A encadernação muda a lombada</h2>
+        <h3>Colada ou serrotada (PUR ou hotmelt)</h3>
         <p>
-          Aqui está o erro que mais faz a conta "não bater" com a gráfica: <strong>a encadernação também ocupa
-          espaço</strong>, e ocupa de forma diferente conforme a técnica.
-        </p>
-        <h3>Colada / serrotada (PUR ou hotmelt)</h3>
-        <p>
-          As dobras dos cadernos são <strong>fresadas</strong> (cortadas fora) e as folhas ficam praticamente soltas,
-          coladas pelo lombo. A lombada fica muito perto da espessura do miolo, mais a <strong>camada de cola</strong>,
-          tipicamente 0,3 a 0,8 mm.
+          As dobras dos cadernos são fresadas, por isso a lombada fica perto da soma das folhas, mais a camada de cola.
         </p>
         <h3>Cosida à linha</h3>
         <p>
-          Os cadernos mantêm-se <strong>dobrados</strong> e são cosidos com linha. A dobra e a linha acumulam-se no
-          lombo e <strong>incham a lombada</strong>. Quantos mais cadernos, maior o acréscimo. Com o mesmo papel e as
-          mesmas páginas, uma lombada cosida é sempre <strong>mais grossa</strong> do que uma colada. Um valor típico
-          é 0,05 a 0,15 mm por caderno, mas confirma sempre com a tua gráfica.
+          Os cadernos mantêm-se dobrados e são cosidos com linha. Os cadernos dobrados e a linha acrescentam volume ao
+          lombo, por isso, com o mesmo papel, a lombada tende a ser maior do que numa colada. Quantos mais cadernos,
+          maior o acréscimo.
+        </p>
+        <div class="formula">
+          colada: lombada = miolo + camada de cola<br />
+          cosida: lombada = miolo + nº de cadernos × acréscimo por caderno
+        </div>
+        <h3>A cavalo (agrafada)</h3>
+        <p>
+          Na lombada a cavalo, a dobra central é a própria lombada, por isso não há lombada a desenhar. É o caso típico
+          de revistas e cadernos finos.
         </p>
 
-        <h2>Não te esqueças da capa</h2>
+        <h2>A capa</h2>
         <p>
-          A capa <strong>dobra à volta</strong> do miolo, por isso a lombada que desenhas na capa soma ainda a
-          espessura da capa <strong>dos dois lados</strong>. Numa capa de 300 g couché (≈0,24 mm) são mais 0,48 mm.
-          Parece pouco, mas é o suficiente para o texto da lombada sair descentrado na estante.
+          A capa dobra à volta do miolo, por isso a lombada desenhada na capa soma a espessura da capa <strong>dos dois
+          lados</strong>.
         </p>
+        <div class="formula">
+          lombada na capa = miolo + encadernação + 2 × espessura da capa
+        </div>
+        <p>
+          Com uma capa de 300 µm, são mais 0,6 mm. Parece pouco, mas é suficiente para o texto da lombada sair
+          descentrado na estante. Numa lombada a cavalo, a capa não entra no cálculo.
+        </p>
+
+        <h2>Calibrar com um livro real</h2>
+        <p>
+          Os valores de partida (cola, acréscimo por caderno e espessura da capa) são aproximações. Para acertar com a
+          tua gráfica, há duas formas: pedir a espessura do papel na ficha técnica e, se já tiveres um livro impresso,
+          medir a lombada e introduzi-la no passo 4. A calculadora ajusta a espessura do papel para bater com essa
+          medida. O ajuste vale para a combinação de papel e encadernação que mediste, por isso, para outro papel,
+          calibra de novo.
+        </p>
+
+        <div class="nota">
+          <strong>Conselho prático:</strong> antes de fechar a capa, pede à gráfica uma maqueta (dummy) com o papel real
+          e o número de páginas real. É a única forma de teres a certeza.
+        </div>
 
         <h2>Erros comuns</h2>
         <ul>
-          <li><strong>Usar a gramagem como se fosse espessura.</strong> Um papel de 90 g de mão alta é bem mais grosso do que um couché de 90 g. Vê o artigo da <a href="/artigos/gramagem-do-papel-explicada/">gramagem e da "mão" do papel</a>.</li>
-          <li><strong>Calcular a lombada só com o miolo</strong> e depois estranhar que a capa não fecha.</li>
-          <li><strong>Assumir os valores de tabela.</strong> O volume varia entre fabricantes. Para trabalho a sério, pede o <strong>caliper</strong> (espessura real, em microns) na ficha técnica do papel e usa a opção "Personalizado".</li>
+          <li><strong>Usar a gramagem como se fosse espessura.</strong> Um papel de mão alta é mais grosso do que um couché com a mesma gramagem. Vê o artigo sobre a <a href="/artigos/gramagem-do-papel-explicada/">gramagem e a mão do papel</a>.</li>
+          <li><strong>Esquecer a capa</strong>, ou desenhá-la com a largura do miolo.</li>
+          <li><strong>Usar valores de tabela</strong> para um trabalho real, em vez da espessura da ficha técnica.</li>
         </ul>
-
-        <div class="nota">
-          <strong>Conselho prático:</strong> antes de fechar a capa, peça à gráfica uma <strong>maqueta (dummy)</strong>
-          com o papel real e o número de páginas real. É a única forma de ter a certeza absoluta, e custa quase nada.
-        </div>
 
         <h2>Saber mais</h2>
         <ul>
-          <li><a href="/artigos/anatomia-do-livro-e-da-revista/">Anatomia de um livro e de uma revista</a>, capa, lombada, badanas, cadernos e miolo.</li>
-          <li><a href="/artigos/guia-completo-encadernacao/">Guia completo de encadernação</a>, para escolher a técnica certa.</li>
-          <li><a href="/artigos/gramagem-do-papel-explicada/">Gramagem do papel explicada</a>, e porque não é o mesmo que espessura.</li>
+          <li><a href="/artigos/anatomia-do-livro-e-da-revista/">Anatomia de um livro e de uma revista</a>.</li>
+          <li><a href="/artigos/guia-completo-encadernacao/">Guia completo de encadernação</a>, para escolheres a técnica.</li>
+          <li><a href="/artigos/gramagem-do-papel-explicada/">Gramagem do papel explicada</a>.</li>
         </ul>
       </div>
     </div>

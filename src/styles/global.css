@@ -1130,56 +1130,6 @@ article[style*="--cat"] .article-body h3 { color: color-mix(in srgb, var(--cat) 
 article[style*="--cat"] .article-body blockquote { border-left-color: var(--cat); }
 article[style*="--cat"] .article-body a { color: var(--cat); }
 
-/* --- Capa temática do artigo --- */
-.article-cover {
-  position: relative;
-  height: 150px;
-  border-radius: 12px;
-  overflow: hidden;
-  margin: 0 0 1.75rem;
-  background:
-    radial-gradient(circle, rgba(255, 255, 255, 0.16) 1.5px, transparent 1.7px) 0 0 / 14px 14px,
-    linear-gradient(135deg, var(--cat), color-mix(in srgb, var(--cat) 55%, #000));
-  color: #fff;
-}
-
-.article-cover::after {
-  content: '';
-  position: absolute;
-  left: 0; right: 0; bottom: 0;
-  height: 5px;
-  background: linear-gradient(90deg, #009FE3 0 25%, #EC008C 0 50%, #FFD200 0 75%, #231F20 0 100%);
-}
-
-.article-cover-eyebrow {
-  position: absolute;
-  top: 1rem;
-  left: 1.25rem;
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.92);
-  background: rgba(0, 0, 0, 0.18);
-  padding: 0.3rem 0.7rem;
-  border-radius: 100px;
-}
-
-.article-cover-icon {
-  position: absolute;
-  right: -6px;
-  bottom: -24px;
-  color: rgba(255, 255, 255, 0.22);
-  transform: rotate(-8deg);
-}
-
-.article-cover-icon svg { width: 150px; height: 150px; }
-
-@media (max-width: 600px) {
-  .article-cover { height: 118px; }
-  .article-cover-icon svg { width: 118px; height: 118px; }
-}
-
 /* --- Masthead arrojado do artigo (faixa na cor da categoria) --- */
 .article-masthead {
   position: relative;
