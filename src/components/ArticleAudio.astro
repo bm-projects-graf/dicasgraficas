@@ -44,6 +44,9 @@
 </div>
 
 <style>
+  /* O atributo hidden tem de ganhar aos "display: flex" abaixo e aos de global.css:
+     sem isto, o botão de parar e o painel de opções apareciam sempre. */
+  .article-audio [hidden] { display: none; }
   .tts-main { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
   .tts-cog { background: none; border: none; cursor: pointer; color: var(--color-text-secondary, #6B7280);
     width: 32px; height: 32px; padding: 5px; border-radius: 8px; display: inline-flex; }
