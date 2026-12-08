@@ -24,6 +24,7 @@ export const orderByCategory: Record<string, string[]> = {
     'gramagem-do-papel-explicada',
     'tipos-de-papel-para-impressao',
     'papeis-reciclados-e-certificacoes-fsc-pefc',
+    'two-sides-mitos-e-factos-sobre-o-papel',
     'sentido-da-fibra-do-papel',
     'materiais-de-sinaletica-dibond-forex-acrilico',
     'historia-do-papel-cai-lun-a-maquina'

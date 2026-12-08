@@ -59,6 +59,8 @@ Nem tudo o que diz "eco" é o que parece. Sinais de uma escolha genuína:
 
 Um selo é uma garantia auditada; uma folhinha verde com a palavra "natural" não é nada.
 
+E se te perguntarem se o papel faz mal às florestas, os números estão em [Two Sides: mitos e factos sobre o papel e o ambiente](/artigos/two-sides-mitos-e-factos-sobre-o-papel/).
+
 ## Confusões comuns
 
 **"FSC quer dizer reciclado."**

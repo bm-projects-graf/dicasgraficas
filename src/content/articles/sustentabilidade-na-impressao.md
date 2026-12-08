@@ -57,6 +57,8 @@ A sustentabilidade vende, e por isso há muito "verde" sem substância. Sinais d
 
 A honestidade também é estratégia: alegações exageradas que não se aguentam podem sair caras em reputação (e, cada vez mais, legalmente).
 
+Para os números por trás das ideias feitas sobre papel e ambiente (florestas, reciclagem, energia e digital), vê [Two Sides: mitos e factos sobre o papel e o ambiente](/artigos/two-sides-mitos-e-factos-sobre-o-papel/).
+
 ## O lado prático: o que sugerir a um cliente
 
 Se um cliente quer "imprimir de forma sustentável", uma conversa útil cobre:
