@@ -7,6 +7,7 @@ import AdSlot from '../../components/AdSlot.astro';
 import { getCollection, render } from 'astro:content';
 import { getCategory } from '../../data/categories';
 import { byInteresse } from '../../data/article-order';
+import { marcaDoArtigo } from '../../data/publicidade';
 
 export async function getStaticPaths() {
   const articles = await getCollection('articles');
@@ -25,6 +26,9 @@ const relatedArticles = allArticles
   .filter(a => a.data.category === article.data.category && a.id !== article.id)
   .sort(byInteresse)
   .slice(0, 3);
+
+// Publicidade própria no fim do artigo: as marcas alternam de artigo para artigo
+const marca = marcaDoArtigo(article.id, allArticles);
 
 const cat = getCategory(article.data.category);
 const categorySlug = cat?.slug ?? '';
@@ -107,10 +111,11 @@ const schema = [
     <div class="article-body">
       <div class="container container-narrow">
         <Content />
-        {/* Anúncios: só existem com ID em src/config.ts. O do meio vai para antes do subtítulo central. */}
+        {/* Anúncios do AdSense: só existem com ID em src/config.ts. O do meio vai para antes do subtítulo central.
+            No fim, sem AdSense, aparece a publicidade própria. */}
         <AdSlot slot="artigoMeio" middle />
         <AuthorBox />
-        <AdSlot slot="artigoFim" />
+        <AdSlot slot="artigoFim" marca={marca} />
       </div>
     </div>
   </article>

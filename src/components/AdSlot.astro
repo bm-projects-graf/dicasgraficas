@@ -9,7 +9,13 @@
 // ("Publicidade" ou "Links Patrocinados"). O rótulo e as margens só aparecem
 // depois de a Google preencher o bloco, para não ficar um título solto
 // quando não há anúncio ou quando o visitante usa um bloqueador.
-import { ADSENSE_CLIENT, ADSENSE_SLOTS, type AdSlotName } from '../config';
+//
+// Sem bloco do AdSense, a posição mostra a publicidade própria (HouseAd),
+// conforme as regras de PUBLICIDADE_PROPRIA em src/config.ts. A posição do
+// meio do artigo nunca a mostra.
+import { ADSENSE_CLIENT, ADSENSE_SLOTS, type AdSlotName, type MarcaId } from '../config';
+import { marcaPorOmissao } from '../data/publicidade';
+import HouseAd from './HouseAd.astro';
 
 interface Props {
   /** Posição, tal como está em ADSENSE_SLOTS. */
@@ -19,10 +25,22 @@ interface Props {
    * Só acontece em textos com 4 ou mais subtítulos; nos outros, o bloco é retirado.
    */
   middle?: boolean;
+  /**
+   * Publicidade própria a mostrar quando a posição não tem bloco do AdSense.
+   * Por omissão, a das regras para esta página (ferramentas e listagens).
+   * null: nenhuma.
+   */
+  marca?: MarcaId | null;
 }
 
 const { slot, middle = false } = Astro.props;
 const slotId = ADSENSE_CLIENT ? ADSENSE_SLOTS[slot] : '';
+const marca =
+  slotId || middle
+    ? null
+    : Astro.props.marca !== undefined
+      ? Astro.props.marca
+      : marcaPorOmissao(slot, Astro.url.pathname);
 ---
 
 {slotId && (
@@ -52,3 +70,4 @@ const slotId = ADSENSE_CLIENT ? ADSENSE_SLOTS[slot] : '';
     )}
   </div>
 )}
+{marca && <HouseAd marca={marca} pos={slot} />}

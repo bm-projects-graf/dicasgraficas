@@ -33,6 +33,76 @@ export const ADSENSE_SLOTS: Record<AdSlotName, string> = {
   ferramenta: ''
 };
 
+// ---- Publicidade própria ----
+// Blocos gratuitos das empresas do autor: o logótipo e o site, e o bloco todo
+// leva ao site da marca, num separador novo (src/components/HouseAd.astro).
+// Ficam nas posições artigoFim, ferramenta e listagem, uma marca por página,
+// e só quando essa posição não tem bloco do AdSense: nunca há dois anúncios
+// seguidos. Um patrocinador pago entra da mesma forma, como mais uma marca.
+//
+// Logótipos em public/publicidade/, gerados pelo publicidade-logos.mjs (pasta
+// spectral-test) com o dobro do tamanho mostrado. largura e altura são o
+// tamanho mostrado, em píxeis.
+export type MarcaId = 'ondaGrafe' | 'yuskin' | 'healthyPlanet';
+
+export interface Marca {
+  nome: string;
+  /** Para onde o bloco leva. */
+  url: string;
+  /** O endereço, tal como aparece escrito no bloco. */
+  site: string;
+  logo: { src: string; largura: number; altura: number };
+  /** Cor do filete do bloco (a do logótipo). */
+  cor: string;
+  /**
+   * Linha de identificação por baixo do endereço, quando a lei a exige.
+   * Yuskin: o Regulamento ERS n.º 1058/2016 (art. 2.º) obriga a publicidade de
+   * quem está registado na ERS a indicar o nome ou firma e a designação
+   * comercial, o n.º de registo na ERS, o n.º da licença de funcionamento
+   * (quando a houver) e a morada, em letra de 9 pontos ou mais (art. 4.º).
+   */
+  identificacao?: string;
+}
+
+export const MARCAS: Record<MarcaId, Marca> = {
+  ondaGrafe: {
+    nome: 'Onda Grafe',
+    url: 'https://ondagrafe.pt/',
+    site: 'ondagrafe.pt',
+    logo: { src: '/publicidade/onda-grafe.png', largura: 261, altura: 32 },
+    cor: '#149CDC'
+  },
+  yuskin: {
+    nome: 'Yuskin',
+    url: 'https://yuskin.pt/',
+    site: 'yuskin.pt',
+    logo: { src: '/publicidade/yuskin.png', largura: 173, altura: 49 },
+    cor: '#DCAC9C',
+    identificacao:
+      'Suzel Monteiro (Yuskin) · Registo ERS n.º E174842 · Urb. Jardim da Amoreira, Rua Maria Severa 16, Loja 1, 2620-515 Ramada'
+  },
+  healthyPlanet: {
+    nome: 'Healthy Planet',
+    url: 'https://healthyplanet.pt/',
+    site: 'healthyplanet.pt',
+    logo: { src: '/publicidade/healthy-planet.png', largura: 137, altura: 62 },
+    cor: '#3CAC7C'
+  }
+};
+
+// Que marca aparece em cada tipo de página:
+//   uma marca (ex.: 'ondaGrafe')  sempre essa
+//   'rodar'                       as marcas de MARCAS_A_RODAR alternam, página a página
+//   null                          nenhuma
+export const PUBLICIDADE_PROPRIA: Record<'artigos' | 'ferramentas' | 'listagens', MarcaId | 'rodar' | null> = {
+  artigos: 'rodar',
+  ferramentas: 'ondaGrafe', // quem usa as ferramentas costuma precisar de uma gráfica
+  listagens: 'rodar'
+};
+
+// Por esta ordem. Cada marca fica com cerca de um terço das páginas que rodam.
+export const MARCAS_A_RODAR: MarcaId[] = ['ondaGrafe', 'yuskin', 'healthyPlanet'];
+
 // ---- Google Analytics 4 ----
 // ID de medição do fluxo de dados (formato "G-XXXXXXXXXX").
 // O Analytics só é carregado depois de o visitante aceitar no aviso de

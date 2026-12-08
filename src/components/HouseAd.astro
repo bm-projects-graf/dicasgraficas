@@ -1,0 +1,42 @@
+---
+// Bloco de publicidade própria: o logótipo e o site de uma marca de MARCAS
+// (src/config.ts). O bloco todo é uma ligação para o site, num separador novo.
+//
+// - Rótulo "Publicidade": a publicidade tem de se distinguir do conteúdo,
+//   mesmo quando é gratuita (Código da Publicidade, art. 8.º).
+// - rel="sponsored": a Google não conta a ligação como recomendação editorial.
+// - utm_*: as visitas que vêm daqui ficam identificadas nas estatísticas do
+//   site de destino (utm_content diz de que posição vieram).
+// - Linha de identificação, quando a marca a tem (Yuskin: exigência da ERS).
+//   Toda a letra do bloco tem 12 px (9 pontos) ou mais.
+import { MARCAS, type MarcaId } from '../config';
+
+interface Props {
+  marca: MarcaId;
+  /** Posição na página (artigoFim, ferramenta, listagem). */
+  pos?: string;
+}
+
+const { marca, pos } = Astro.props;
+const m = MARCAS[marca];
+const destino = new URL(m.url);
+destino.searchParams.set('utm_source', 'dicasgraficas.com');
+destino.searchParams.set('utm_medium', 'banner');
+destino.searchParams.set('utm_campaign', 'publicidade-propria');
+if (pos) destino.searchParams.set('utm_content', pos);
+---
+
+<aside class="house-ad" aria-label="Publicidade" data-marca={marca} data-ad-pos={pos} style={`--marca: ${m.cor}`}>
+  <span class="house-ad-label" aria-hidden="true">Publicidade</span>
+  <a
+    class="house-ad-link"
+    href={destino.href}
+    target="_blank"
+    rel="sponsored noopener"
+    aria-label={`${m.nome}, ${m.site} (abre noutro separador)`}
+  >
+    <img src={m.logo.src} alt="" width={m.logo.largura} height={m.logo.altura} loading="lazy" decoding="async" />
+    <span class="house-ad-site" aria-hidden="true">{m.site}<span class="house-ad-seta"> →</span></span>
+  </a>
+  {m.identificacao && <p class="house-ad-id">{m.identificacao}</p>}
+</aside>

@@ -1427,7 +1427,75 @@ article[style*="--cat"] .article-body a { color: var(--cat); }
 }
 .ad-slot ins.adsbygoogle[data-ad-status="unfilled"] { display: none !important; }
 
+/* ---- Publicidade própria (src/components/HouseAd.astro) ----
+   Toda a letra com 12 px (9 pontos) ou mais: é o mínimo que a ERS exige na
+   publicidade da Yuskin (Regulamento n.º 1058/2016, art. 4.º).
+   Seletores com a classe do bloco à frente, para ganharem às regras das
+   ligações dos artigos e das ferramentas. */
+.house-ad {
+  max-width: 720px;
+  margin: 2.5rem auto;
+  text-align: center;
+}
+.house-ad .house-ad-label {
+  display: block;
+  margin-bottom: 0.45rem;
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+}
+.house-ad a.house-ad-link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 1.5rem 1.25rem 1.15rem;
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-top: 3px solid var(--marca, var(--color-accent));
+  border-radius: 12px;
+  font-weight: 400;
+  text-decoration: none;
+  transition: box-shadow var(--transition), transform var(--transition);
+}
+.house-ad a.house-ad-link:hover {
+  box-shadow: 0 10px 24px rgba(21, 50, 59, 0.1);
+  transform: translateY(-1px);
+}
+.house-ad a.house-ad-link:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}
+.house-ad .house-ad-link img { max-width: 100%; height: auto; }
+.house-ad .house-ad-site {
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  line-height: 1.3;
+  color: var(--color-primary);
+}
+.house-ad a.house-ad-link:hover .house-ad-site {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.house-ad .house-ad-id {
+  max-width: 34rem;
+  margin: 0.6rem auto 0;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--color-text-secondary);
+}
+.article-body .house-ad:last-child { margin-bottom: 0; }
+@media (prefers-reduced-motion: reduce) {
+  .house-ad a.house-ad-link { transition: none; }
+  .house-ad a.house-ad-link:hover { transform: none; }
+}
+
 @media print {
   .consent,
-  .ad-slot { display: none !important; }
+  .ad-slot,
+  .house-ad { display: none !important; }
 }
