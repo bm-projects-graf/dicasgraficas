@@ -89,6 +89,7 @@ export const orderByCategory: Record<string, string[]> = {
     'ganho-de-ponto-dot-gain',
     'gestao-de-cor-perfis-icc',
     'delta-e-medir-diferenca-de-cor',
+    'metamerismo-luz-de-prova-d50',
     'historia-da-pantone'
   ],
   'Tipografia': [
