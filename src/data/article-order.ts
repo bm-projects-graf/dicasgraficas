@@ -13,6 +13,7 @@ export const orderByCategory: Record<string, string[]> = {
     'resolucao-para-impressao-dpi',
     'bleed-margem-de-seguranca-linha-de-corte',
     'como-exportar-pdf-para-impressao',
+    'imposicao-caderno-16-paginas',
     'vetorial-vs-raster-imagens-para-impressao',
     'sobreimpressao-e-trapping',
     'pdf-x-1a-vs-x-4-normas-de-impressao',
