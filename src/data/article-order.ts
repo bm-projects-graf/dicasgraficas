@@ -28,6 +28,7 @@ export const orderByCategory: Record<string, string[]> = {
     'papeis-reciclados-e-certificacoes-fsc-pefc',
     'two-sides-mitos-e-factos-sobre-o-papel',
     'sentido-da-fibra-do-papel',
+    'aclimatacao-do-papel',
     'materiais-de-sinaletica-dibond-forex-acrilico',
     'historia-do-papel-cai-lun-a-maquina'
   ],
