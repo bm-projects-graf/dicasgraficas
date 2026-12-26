@@ -65,6 +65,8 @@ Ter estas versões prontas evita que, à última hora, alguém improvise um log�
 <p>Define uma <strong>margem mínima de "respiro"</strong> à volta do logótipo (uma zona onde mais nada entra) e um <strong>tamanho mínimo</strong> abaixo do qual ele não deve ser usado (senão fecha-se e fica ilegível). São duas regras simples que mantêm a marca a parecer cuidada em qualquer aplicação, do cartão de visita ao painel.</p>
 </div>
 
+<div class="tech-box"><div class="tech-label">Atenção ao PNG com moldura transparente</div><p>Se o logótipo vier em PNG com uma grande área transparente à volta, isso não é necessariamente a margem de segurança definida pelo designer. Pode ser só espaço vazio da exportação. Antes de o colocares numa peça, confirma os limites reais da imagem e apara o transparente a mais (no Photoshop, Imagem → Aparar → Pixels transparentes; no Illustrator, exporta sem «Usar mesas de trabalho», pelos limites do objeto), mantendo só a margem intencional. E lembra-te: para impressão, o ideal continua a ser o ficheiro vetorial.</p></div>
+
 ## 5. Os ficheiros no formato certo para imprimir
 
 Quando chega a hora de enviar um trabalho concreto para a gráfica, o standard é o **PDF de alta qualidade**, idealmente no padrão **PDF/X** (criado precisamente para artes gráficas). Um bom ficheiro de impressão tem:
