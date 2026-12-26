@@ -84,7 +84,8 @@ export const orderByCategory: Record<string, string[]> = {
     'historia-encadernacao-mosteiros-encadernadores-reais',
     'historia-plastificado-shellac-bopp',
     'historia-verniz-laca-japonesa-cura-uv',
-    'litografia-senefelder'
+    'litografia-senefelder',
+    'historia-da-tinta-de-impressao'
   ],
   'Ciência da cor': [
     'pantone-vs-cmyk-cores-diretas',
