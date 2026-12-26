@@ -75,6 +75,8 @@ Ou seja: vetorializar ajuda a **reconstruir** um logótipo simples, não a "cons
 **"O meu logo está em PNG de alta resolução, chega."**
 Para um tamanho específico, talvez. Mas no dia em que precisares dele numa lona, o PNG não chega. O vetor resolve isso de uma vez.
 
+E se o teu PNG tiver uma grande moldura transparente à volta, atenção: isso pode não ser a margem de segurança do logótipo. Explicamos como verificar e aparar em [como preparar a tua marca para a gráfica](/artigos/preparar-marca-para-grafica/).
+
 **"PDF é vetorial."**
 Depende do que lá está dentro. Um PDF pode conter vetores **ou** uma simples foto raster. Um PDF exportado de uma foto continua a ser raster.
 
