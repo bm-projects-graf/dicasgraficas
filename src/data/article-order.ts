@@ -19,7 +19,8 @@ export const orderByCategory: Record<string, string[]> = {
     'pdf-x-1a-vs-x-4-normas-de-impressao',
     'preto-rico-vs-preto-puro',
     'limite-tinta-total-tac',
-    'rip-e-gestao-de-cor-grande-formato'
+    'rip-e-gestao-de-cor-grande-formato',
+    'prova-de-cor-vs-prova-de-conteudo'
   ],
   'Papel e suportes': [
     'formatos-de-papel-a-b-c-sra',
