@@ -31,7 +31,7 @@ Na impressão digital, não há chapa. Cada folha é gerada a partir de um fiche
 
 <div class="tech-box">
 <div class="tech-label">O híbrido: base em offset, variável em digital</div>
-<p>Há uma terceira via para tiragens grandes. Imprime-se a parte fixa em offset, por exemplo o fundo, as fotografias e o texto comum de um catálogo ou de uma fatura, e depois passa-se a folha numa máquina digital só para acrescentar a parte variável: nome, morada, número, código. Junta-se o custo baixo do offset na parte comum com a flexibilidade do digital onde ela é precisa. É assim que se fazem muitos extratos, faturas e mailings de grande volume.</p>
+<p>Há uma terceira via para tiragens grandes. Imprime-se a parte fixa em offset, por exemplo o fundo, as fotografias e o texto comum de um catálogo ou de uma fatura, e depois passa-se a folha numa máquina digital só para acrescentar a parte variável: nome, morada, número, código. Junta-se o custo baixo do offset na parte comum com a flexibilidade do digital onde ela é precisa. É assim que se fazem muitos extratos, faturas e mailings de grande volume. A folha saída do offset tem de estar bem seca e plana antes de entrar no digital, senão encrava e o registo da parte variável sofre.</p>
 </div>
 
 ## Como se prepara: modelo mais dados
@@ -47,7 +47,7 @@ Para juntar o modelo aos dados usa-se o Data Merge do InDesign, nos trabalhos ma
 - Nomes em maiúsculas aos gritos, porque a base de dados foi escrita assim: «CARO BRUNO MOLURAS» impresso tal e qual.
 - Campos trocados, colunas desalinhadas, linhas duplicadas ou em falta.
 - Acentos e cedilhas estragados na passagem entre programas, com «João» transformado em «JoÃ£o».
-- Zeros à esquerda que desaparecem porque o Excel decidiu que aquilo era um número: o cliente 00452 passa a 452, e a extensão 001 de um código postal passa a 1.
+- Zeros à esquerda que desaparecem porque o Excel decidiu que aquilo era um número: o cliente 00452 passa a 452, e o código postal 0010-001 passa a 10-1.
 - Registos de teste ou pessoas que já pediram para sair da lista, ainda lá dentro.
 
 A regra é simples: a máquina imprime exatamente o que os dados dizem. Não corrige, não interpreta, não perdoa. Uma base de dados limpa vale mais do que qualquer truque de design. Antes de enviar, vale a pena abrir o ficheiro, ordenar pelas colunas, procurar duplicados e ler algumas linhas ao acaso com olhos de quem vai receber aquilo em casa.
