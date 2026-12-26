@@ -56,6 +56,7 @@ export const orderByCategory: Record<string, string[]> = {
   ],
   'Processos de impressão': [
     'impressao-digital-vs-offset',
+    'dados-variaveis-impressao-digital',
     'como-funciona-impressao-offset',
     'serigrafia-impressao-em-quase-tudo',
     'risografia-impressao-de-culto',
