@@ -96,6 +96,7 @@ export const orderByCategory: Record<string, string[]> = {
     'como-combinar-tipos-de-letra-font-pairing',
     'anatomia-de-uma-letra',
     'fontes-incorporar-ou-converter-em-curvas',
+    'licencas-de-fontes',
     'kerning-tracking-entrelinha-espacamento',
     'historia-da-helvetica',
     'aldus-manutius-livro-de-bolso-italico'
