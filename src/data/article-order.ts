@@ -18,6 +18,7 @@ export const orderByCategory: Record<string, string[]> = {
     'sobreimpressao-e-trapping',
     'pdf-x-1a-vs-x-4-normas-de-impressao',
     'preto-rico-vs-preto-puro',
+    'limite-tinta-total-tac',
     'rip-e-gestao-de-cor-grande-formato'
   ],
   'Papel e suportes': [
